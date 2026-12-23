@@ -339,6 +339,7 @@
           id: "albondigas-salsa-espanola",
           title: "Albóndigas en salsa española",
           category: "principales",
+          categories: ["principales", "entradas"],
           tabId: "t.4wt7geg90iiy",
           heroArt: "albondigas",
           subtitle: "Masa casera sin huevo con salsa reducida de verduras caramelizadas, vino tinto y caldo.",
@@ -2293,18 +2294,76 @@
       `;
     }
 
+    function normalizeSearch(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    const INGREDIENT_SYNONYM_GROUPS = [
+      ["camaron", "camarones", "gamba", "gambas", "langostino", "langostinos"],
+      ["carne picada", "carne molida", "roast beef", "bola de lomo", "paleta", "nalga", "cuadrada", "carnaza", "carne cortada a cuchillo", "picada"],
+      ["calabaza", "anco", "zapallo", "cabutia"],
+      ["batata", "batatas", "boniato", "boniatos", "camote"],
+      ["maicena", "almidon de maiz", "fecula de maiz"],
+      ["morron", "pimiento", "aji morron"],
+      ["queso azul", "roquefort", "gorgonzola"],
+      ["parmesano", "reggianito", "sardo", "queso rallado"],
+      ["manteca", "mantequilla", "grasa", "grasa vacuna", "grasa bovina"],
+      ["pollo", "pechuga", "pechugas", "suprema", "supremas"],
+      ["pan pita", "pita", "pan arabe"],
+      ["crema", "crema de leche", "crema para cocinar", "nata"],
+      ["oliva", "aceite de oliva"]
+    ];
+
+    function getExpandedSearchTerms(rawQuery) {
+      const q = normalizeSearch(rawQuery);
+      if (!q) return { terms: [], matchedGroup: null };
+      const terms = new Set([q]);
+      let matchedGroup = null;
+      for (const group of INGREDIENT_SYNONYM_GROUPS) {
+        const hit = group.some(term => term === q || (q.length >= 3 && (term.includes(q) || q.includes(term))));
+        if (hit) {
+          matchedGroup = group;
+          group.forEach(t => terms.add(t));
+        }
+      }
+      return { terms: Array.from(terms), matchedGroup };
+    }
+
+    function recipeHasCategory(r, catId) {
+      if (!catId || catId === "all") return true;
+      if (Array.isArray(r.categories) && r.categories.includes(catId)) return true;
+      return r.category === catId;
+    }
+
+    function getRecipeCategoryLabel(r) {
+      const ids = Array.isArray(r.categories) && r.categories.length ? r.categories : [r.category];
+      const names = ids.map(id => (DATA.categories.find(c => c.id === id) || {}).name).filter(Boolean);
+      if (names.length <= 1) return names[0] || "";
+      return names.map(n => n === "Entradas y Tapas" ? "Tapas" : n).join(" · ");
+    }
+
     function renderBrowseView() {
-      const q = state.search.trim().toLowerCase();
+      const q = normalizeSearch(state.search);
+      const { terms: searchTerms, matchedGroup } = getExpandedSearchTerms(q);
       const isSearching = q.length > 0 || state.freezerOnly;
       const showMenu = state.selectedCategory === null && !isSearching;
 
       const filtered = DATA.recipes.filter(r => {
-        if (state.selectedCategory && state.selectedCategory !== "all" && r.category !== state.selectedCategory) return false;
+        if (state.selectedCategory && state.selectedCategory !== "all" && !recipeHasCategory(r, state.selectedCategory)) return false;
         if (state.freezerOnly && !r.freezer) return false;
         if (!q) return true;
-        return r.title.toLowerCase().includes(q) ||
-          r.subtitle.toLowerCase().includes(q) ||
-          r.ingredientGroups.some(g => g.items.some(i => i.name.toLowerCase().includes(q)));
+        const haystack = normalizeSearch([
+          r.title,
+          r.subtitle,
+          getRecipeCategoryLabel(r),
+          ...(r.notes || []),
+          ...r.ingredientGroups.flatMap(g => [g.group || "", ...g.items.flatMap(i => [i.name, i.shopName || ""])])
+        ].join(" "));
+        return searchTerms.some(t => haystack.includes(t));
       });
 
       const activeCatObj = DATA.categories.find(c => c.id === state.selectedCategory);
@@ -2327,6 +2386,12 @@
                   ? "Elegí un tipo de comida para ver tus platos o buscá por ingrediente."
                   : (activeCatObj ? escapeHtml(activeCatObj.description) : `${filtered.length} ${filtered.length === 1 ? "receta encontrada" : "recetas encontradas"}`)}
               </p>
+              ${matchedGroup && q ? `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-[var(--accent-soft)] text-[var(--accent)] font-medium mt-1">
+                  <span>⇄ Equivalencias activas:</span>
+                  <span>${escapeHtml(matchedGroup.slice(0, 5).join(", "))}</span>
+                </div>
+              ` : ""}
             </div>
 
             <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
@@ -2349,7 +2414,7 @@
             <!-- LEVEL 1: CATEGORY MENU GRID -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${DATA.categories.map(c => {
-                const count = DATA.recipes.filter(r => r.category === c.id).length;
+                const count = DATA.recipes.filter(r => recipeHasCategory(r, c.id)).length;
                 const catSvg = CATEGORY_SVGS[c.id] || CATEGORY_SVGS.principales;
                 return `
                   <button data-action="cat" data-cat="${c.id}" class="text-left group bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-5 shadow-sm hover:shadow-md hover:border-[var(--primary)]/50 transition flex flex-col justify-between gap-4">
@@ -2379,7 +2444,7 @@
                 Todas (${DATA.recipes.length})
               </button>
               ${DATA.categories.map(c => {
-                const count = DATA.recipes.filter(r => r.category === c.id).length;
+                const count = DATA.recipes.filter(r => recipeHasCategory(r, c.id)).length;
                 return `
                   <button data-action="cat" data-cat="${c.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${state.selectedCategory === c.id ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
                     ${escapeHtml(c.name)} (${count})
@@ -2400,7 +2465,7 @@
             ` : `
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 ${filtered.map(r => {
-                  const catName = (DATA.categories.find(c => c.id === r.category) || {}).name || "";
+                  const catName = getRecipeCategoryLabel(r);
                   return `
                     <div data-action="open-recipe" data-id="${r.id}" class="group bg-[var(--card)] border border-[var(--card-border)] rounded-3xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md hover:border-[var(--primary)]/40 transition flex flex-col">
                       <div class="aspect-[4/3] w-full relative overflow-hidden bg-[var(--secondary)]">
