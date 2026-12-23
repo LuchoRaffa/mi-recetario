@@ -6,7 +6,7 @@
   <title>Mi Recetario — Modo Cocina</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <meta name="theme-color" content="#18181B" />
+  <meta name="theme-color" content="#B84A27" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Recetario" />
@@ -15,30 +15,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --background: #F8F8FA;
-      --card: #FFFFFF;
-      --card-border: #EFEFF3;
-      --border: #DCDCE2;
-      --foreground: #18181B;
-      --muted-foreground: #71717A;
-      --primary: #18181B;
-      --primary-foreground: #FFFFFF;
-      --secondary: #F3F3F6;
-      --secondary-foreground: #18181B;
-      --warning: #D97706;
+      --background: #F6F2EA;
+      --card: #FFFDF9;
+      --card-border: #E7DFD2;
+      --border: #D5C9B8;
+      --foreground: #1F1A17;
+      --muted-foreground: #6E6359;
+      --primary: #B84A27;
+      --primary-foreground: #FFFDF9;
+      --accent: #2F5D50;
+      --accent-soft: #E7F0EC;
+      --secondary: #EFE8DC;
+      --secondary-foreground: #2B241F;
+      --warning: #C97A16;
     }
     html.dark {
-      --background: #111114;
-      --card: #1A1A1F;
-      --card-border: #2A2A32;
-      --border: #3A3A44;
-      --foreground: #F4F4F6;
-      --muted-foreground: #A1A1AA;
-      --primary: #F4F4F6;
-      --primary-foreground: #111114;
-      --secondary: #26262E;
-      --secondary-foreground: #F4F4F6;
-      --warning: #F59E0B;
+      --background: #161311;
+      --card: #211D1A;
+      --card-border: #322C27;
+      --border: #443C35;
+      --foreground: #F6F1E9;
+      --muted-foreground: #A89D91;
+      --primary: #D96B43;
+      --primary-foreground: #161311;
+      --accent: #68B09A;
+      --accent-soft: #1E332C;
+      --secondary: #2C2622;
+      --secondary-foreground: #F6F1E9;
+      --warning: #F0A43C;
     }
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -276,7 +280,7 @@
           title: "Lasaña de carne",
           category: "principales",
           tabId: "t.4wt7geg90iiy",
-          photoKey: null,
+          photoKey: "lasagna",
           heroArt: "lasana",
           subtitle: "Típica lasaña clásica de carne con salsa bolognesa, salsa blanca y gratinado de reggianito.",
           sourceName: "Osta",
@@ -647,7 +651,67 @@
         </svg>`
     };
 
-    const REAL_PHOTOS = { gambas: "photos/gambas.jpg", paella: "photos/paella.jpg", risotto: "photos/risotto.jpg" };
+    const REAL_PHOTOS = {
+      gambas: ["photos/gambas.jpg"],
+      lasagna: ["photos/lasagna.jpg", "photos/lasagna2.jpg"],
+      paella: ["photos/paella1.jpg", "photos/paella2.jpg"],
+      risotto: ["photos/risotto.jpg"]
+    };
+
+    const CATEGORY_SVGS = {
+      entradas: `
+        <svg viewBox="0 0 56 56" class="w-12 h-12 shrink-0">
+          <circle cx="28" cy="30" r="21" fill="#F4DFCE"/>
+          <circle cx="28" cy="30" r="18" fill="#B84A27" stroke="#8F361A" stroke-width="2.5"/>
+          <circle cx="28" cy="30" r="13.5" fill="#D98B2B"/>
+          <path d="M22 25c-3 0-5 2.2-5 5s2.2 4.8 5 4.8c2 0 3.2-1 3.2-2.2 0-1-1-1.6-2-1.4-1 .2-2-.4-2-1.6 0-1.2 1-2 2.4-1.8 1.2.2 2.4-.6 2.4-1.6 0-.8-.8-1.2-2-1.2z" fill="#FF6B4A"/>
+          <path d="M33 23c-3 0-5 2.2-5 5s2.2 4.8 5 4.8c2 0 3.2-1 3.2-2.2 0-1-1-1.6-2-1.4-1 .2-2-.4-2-1.6 0-1.2 1-2 2.4-1.8 1.2.2 2.4-.6 2.4-1.6 0-.8-.8-1.2-2-1.2z" fill="#FF855E" transform="rotate(35 33 28)"/>
+          <ellipse cx="26" cy="36" rx="3.2" ry="1.8" fill="#FFF7DF"/>
+          <ellipse cx="35" cy="35" rx="2.6" ry="1.5" fill="#FFF7DF"/>
+          <circle cx="28" cy="24" r="1.3" fill="#2F5D50"/>
+          <circle cx="31" cy="33" r="1.2" fill="#2F5D50"/>
+        </svg>`,
+      principales: `
+        <svg viewBox="0 0 56 56" class="w-12 h-12 shrink-0">
+          <path d="M21 15c-1.2-2.5 1.2-4.2 0-6.5M28 13c-1.2-2.5 1.2-4.2 0-6.5M35 15c-1.2-2.5 1.2-4.2 0-6.5" fill="none" stroke="#B8A99A" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="28" cy="21" r="3" fill="#E6A23C"/>
+          <path d="M13 27c2-4.5 7.5-6.5 15-6.5s13 2 15 6.5H13z" fill="#D15A34"/>
+          <rect x="11" y="26.5" width="34" height="3.8" rx="1.9" fill="#B84A27"/>
+          <path d="M8 33h5M43 33h5" stroke="#8F361A" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M13 30h30v10c0 6-5.5 10.5-15 10.5S13 46 13 40V30z" fill="#B84A27"/>
+          <path d="M18 34.5v5.5c0 2.5 2 4.5 4.8 5.2" fill="none" stroke="#FFFDF9" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+      panificados: `
+        <svg viewBox="0 0 56 56" class="w-12 h-12 shrink-0">
+          <ellipse cx="28" cy="45" rx="19" ry="3.5" fill="#1F1A17" opacity="0.09"/>
+          <path d="M9 36c0-11 8.2-19 19-19s19 8 19 19c0 4.5-3.2 7.5-8 7.5H17c-4.8 0-8-3-8-7.5z" fill="#D48A42" stroke="#9C5B1D" stroke-width="2"/>
+          <path d="M13 35c.8-8 6.8-14 15-14s14.2 6 15 14" fill="#E6A85C" opacity="0.55"/>
+          <path d="M19 24l4.5 5.5M26.5 22l4.5 6M34 24l3.5 5" stroke="#FFF4DC" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="17" cy="36" r="1.2" fill="#FFF4DC"/><circle cx="24" cy="38" r="1.1" fill="#FFF4DC"/><circle cx="36" cy="36" r="1.2" fill="#FFF4DC"/>
+        </svg>`,
+      guarniciones: `
+        <svg viewBox="0 0 56 56" class="w-12 h-12 shrink-0">
+          <ellipse cx="28" cy="45.5" rx="16" ry="3" fill="#1F1A17" opacity="0.08"/>
+          <circle cx="21" cy="24" r="7.5" fill="#40916C"/>
+          <circle cx="34" cy="23" r="8" fill="#52B788"/>
+          <circle cx="28" cy="20" r="6.5" fill="#2F5D50"/>
+          <circle cx="23" cy="26" r="3.2" fill="#E05A47"/>
+          <circle cx="34" cy="26" r="2.8" fill="#F4B860"/>
+          <path d="M10 29h36c-1.5 10-7.8 15.5-18 15.5S11.5 39 10 29z" fill="#EFE8DC" stroke="#C9B9A6" stroke-width="2"/>
+          <path d="M12 32.5h32" stroke="#2F5D50" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+      desayunos: `
+        <svg viewBox="0 0 56 56" class="w-12 h-12 shrink-0">
+          <ellipse cx="28" cy="45.5" rx="15" ry="3" fill="#1F1A17" opacity="0.08"/>
+          <path d="M35 12l5 3-7 13-4-2.5 6-13.5z" fill="#C9B9A6"/>
+          <path d="M14 29c2.5-6.5 8-9.5 14-9.5s11.5 3 14 9.5H14z" fill="#FFFDF9" stroke="#E7DFD2" stroke-width="1.8"/>
+          <circle cx="23" cy="25" r="2.6" fill="#E6A23C"/>
+          <circle cx="29" cy="23.5" r="2.3" fill="#B84A27"/>
+          <circle cx="33" cy="26" r="2.1" fill="#2F5D50"/>
+          <path d="M11 29h34c-1.4 10-7.5 15.5-17 15.5S12.4 39 11 29z" fill="#2F5D50"/>
+          <path d="M17 34c2 4 6 6.5 11 6.5" fill="none" stroke="#A8D5C2" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+    };
 
     function getIngredientSvg(item) {
       if (item.icon && INGREDIENT_SVGS[item.icon]) return INGREDIENT_SVGS[item.icon];
@@ -674,8 +738,8 @@
 
     // Dish Hero Illustrations (Osta rounded square visual!)
     function getRecipePhotos(r) {
-      const list = [];
-      if (r && r.photoKey && REAL_PHOTOS[r.photoKey]) list.push(REAL_PHOTOS[r.photoKey]);
+      const base = (r && r.photoKey && REAL_PHOTOS[r.photoKey]) ? REAL_PHOTOS[r.photoKey] : [];
+      const list = Array.isArray(base) ? base.slice() : [base];
       const extra = (r && state.customPhotos[r.id]) ? state.customPhotos[r.id] : [];
       return list.concat(extra);
     }
@@ -686,10 +750,16 @@
       if (photos.length > 0) {
         return `
           <img src="${photos[idx]}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover" />
+          ${!interactive && photos.length > 1 ? `
+            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--foreground)]/75 text-[var(--background)]">📷 ${photos.length}</span>
+          ` : ""}
           ${interactive && photos.length > 1 ? `
-            <button data-action="photo-prev" data-id="${r.id}" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[var(--card)]/90 text-[var(--foreground)] shadow flex items-center justify-center font-bold">‹</button>
-            <button data-action="photo-next" data-id="${r.id}" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[var(--card)]/90 text-[var(--foreground)] shadow flex items-center justify-center font-bold">›</button>
+            <button data-action="photo-prev" data-id="${r.id}" aria-label="Foto anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[var(--card)]/90 text-[var(--foreground)] shadow flex items-center justify-center font-bold hover:scale-105 transition">‹</button>
+            <button data-action="photo-next" data-id="${r.id}" aria-label="Siguiente foto" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[var(--card)]/90 text-[var(--foreground)] shadow flex items-center justify-center font-bold hover:scale-105 transition">›</button>
             <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--foreground)]/80 text-[var(--background)]">${idx + 1} / ${photos.length}</span>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[var(--foreground)]/50 px-2 py-1 rounded-full">
+              ${photos.map((_, pIdx) => `<span class="w-1.5 h-1.5 rounded-full ${pIdx === idx ? "bg-white" : "bg-white/45"}"></span>`).join("")}
+            </div>
           ` : ""}
           ${interactive ? `
             <label title="Agregar foto a la galería" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)]/90 text-[var(--foreground)] shadow border border-[var(--card-border)] cursor-pointer hover:opacity-100">
@@ -784,8 +854,8 @@
 
     // State
     const state = {
-      view: "recipe", // "browse" | "recipe" | "shopping"
-      selectedCategory: "all",
+      view: "browse", // "browse" | "recipe" | "shopping"
+      selectedCategory: null, // null = Menú de Categorías | "all" | category.id
       freezerOnly: false,
       search: "",
       activeRecipeId: "gambas-al-ajillo",
@@ -1030,7 +1100,7 @@
       const items = [
         {
           id: "browse",
-          label: "Recetas",
+          label: "Menú",
           active: state.view === "browse",
           icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>`
         },
@@ -1057,12 +1127,9 @@
       return `
         <!-- Desktop Osta Left Rail -->
         <aside class="hidden sm:flex flex-col items-center w-20 shrink-0 py-5 px-2 border-r border-[var(--card-border)] bg-[var(--card)] select-none gap-5">
-          <!-- Osta glowing ceramic plate badge -->
-          <button data-action="rail" data-target="browse" title="Mi Recetario" class="w-12 h-12 rounded-full bg-[var(--background)] shadow-md border border-[var(--card-border)] flex items-center justify-center">
-            <svg viewBox="0 0 40 40" class="w-9 h-9">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="url(#osta-ring)" stroke-width="3.6"/>
-              <circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4"/>
-            </svg>
+          <!-- Mi Recetario Original Emblem -->
+          <button data-action="rail" data-target="home" title="Menú Principal — Mi Recetario" class="w-12 h-12 rounded-2xl bg-[var(--background)] shadow-sm border border-[var(--card-border)] flex items-center justify-center hover:scale-105 transition">
+            <img src="icon.svg" alt="Mi Recetario" class="w-10 h-10 rounded-xl" />
           </button>
 
           <div class="w-8 border-b border-[var(--card-border)]"></div>
@@ -1090,12 +1157,10 @@
 
         <!-- Mobile Top Compact Bar -->
         <div class="flex sm:hidden items-center justify-between gap-2 px-3 py-2.5 bg-[var(--card)] border-b border-[var(--card-border)] overflow-x-auto">
-          <div class="flex items-center gap-2 shrink-0">
-            <svg viewBox="0 0 40 40" class="w-7 h-7">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="url(#osta-ring)" stroke-width="4"/>
-            </svg>
-            <span class="text-xs font-bold">Mi Recetario</span>
-          </div>
+          <button data-action="rail" data-target="home" class="flex items-center gap-2 shrink-0">
+            <img src="icon.svg" alt="Mi Recetario" class="w-7 h-7 rounded-lg" />
+            <span class="text-xs font-extrabold tracking-tight">Mi Recetario</span>
+          </button>
           <div class="flex items-center gap-1">
             ${items.map(it => `
               <button data-action="rail" data-target="${it.id}" class="px-2.5 py-1.5 rounded-full text-xs font-medium ${it.active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">
@@ -1221,7 +1286,7 @@
 
               <!-- Quick Osta Action Pills -->
               <div class="flex flex-wrap items-center gap-2 pt-1">
-                <button data-action="cook-mode" data-mode="step" class="px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%); color: #FFFFFF;">
+                <button data-action="cook-mode" data-mode="step" class="px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="background: var(--primary); color: var(--primary-foreground);">
                   ▶ Iniciar Modo Mesada (Paso a paso)
                 </button>
                 <button data-action="add-scaled-to-shop" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)] shadow-sm">
@@ -1368,7 +1433,7 @@
                 <span class="font-semibold">Paso ${stepIdx + 1} de ${total}</span>
               </div>
               <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-                <div class="h-full rounded-full transition-all" style="width:${pct}%; background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%);"></div>
+                <div class="h-full rounded-full transition-all" style="width:${pct}%; background: var(--primary);"></div>
               </div>
             </div>
 
@@ -1392,7 +1457,7 @@
                 ← Anterior
               </button>
               ${stepIdx < total - 1 ? `
-                <button data-action="next-step" class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-sm" style="background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%); color: #FFFFFF;">
+                <button data-action="next-step" class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-sm" style="background: var(--primary); color: var(--primary-foreground);">
                   Siguiente paso →
                 </button>
               ` : `
@@ -1408,8 +1473,11 @@
 
     function renderBrowseView() {
       const q = state.search.trim().toLowerCase();
+      const isSearching = q.length > 0 || state.freezerOnly;
+      const showMenu = state.selectedCategory === null && !isSearching;
+
       const filtered = DATA.recipes.filter(r => {
-        if (state.selectedCategory !== "all" && r.category !== state.selectedCategory) return false;
+        if (state.selectedCategory && state.selectedCategory !== "all" && r.category !== state.selectedCategory) return false;
         if (state.freezerOnly && !r.freezer) return false;
         if (!q) return true;
         return r.title.toLowerCase().includes(q) ||
@@ -1417,61 +1485,121 @@
           r.ingredientGroups.some(g => g.items.some(i => i.name.toLowerCase().includes(q)));
       });
 
+      const activeCatObj = DATA.categories.find(c => c.id === state.selectedCategory);
+
       return `
-        <div class="space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="text-2xl font-bold tracking-tight">Mi Recetario</h1>
-            <div class="flex items-center gap-2">
-              <input id="search-input" type="text" value="${escapeHtml(state.search)}" placeholder="Buscar plato o ingrediente..." class="w-full sm:w-56 px-4 py-2 rounded-full text-xs bg-[var(--card)] border border-[var(--card-border)] focus:outline-none" />
-              <button data-action="toggle-freezer" class="px-3.5 py-2 rounded-full text-xs font-semibold border whitespace-nowrap ${state.freezerOnly ? "bg-[var(--foreground)] text-[var(--background)] border-transparent" : "bg-[var(--card)] border-[var(--card-border)] text-[var(--muted-foreground)]"}">
+        <div class="space-y-6">
+          <!-- Header & Search -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--card-border)]">
+            <div class="space-y-1">
+              ${!showMenu ? `
+                <button data-action="cat" data-cat="menu" class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--primary)] hover:underline mb-1">
+                  ← Volver al Menú de Categorías
+                </button>
+              ` : ""}
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                ${showMenu ? "Mi Recetario" : (activeCatObj ? escapeHtml(activeCatObj.name) : (isSearching ? "Resultados de búsqueda" : "Todas las recetas"))}
+              </h1>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                ${showMenu
+                  ? "Elegí un tipo de comida para ver tus platos o buscá por ingrediente."
+                  : (activeCatObj ? escapeHtml(activeCatObj.description) : `${filtered.length} ${filtered.length === 1 ? "receta encontrada" : "recetas encontradas"}`)}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+              <div class="relative flex-1 sm:flex-none">
+                <input id="search-input" type="text" value="${escapeHtml(state.search)}" placeholder="Buscar plato o ingrediente..." class="w-full sm:w-56 pl-4 pr-8 py-2 rounded-full text-xs bg-[var(--card)] border border-[var(--card-border)] focus:outline-none focus:border-[var(--primary)] transition" />
+                ${state.search ? `<button data-action="clear-search" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>` : ""}
+              </div>
+              <button data-action="toggle-freezer" class="px-3.5 py-2 rounded-full text-xs font-semibold border whitespace-nowrap transition ${state.freezerOnly ? "bg-[var(--accent)] text-white border-transparent" : "bg-[var(--card)] border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
                 ❄ Freezer
               </button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1">
-            <button data-action="cat" data-cat="all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.selectedCategory === "all" ? "bg-[var(--foreground)] text-[var(--background)]" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]"}">
-              Todas (${DATA.recipes.length})
-            </button>
-            ${DATA.categories.map(c => {
-              const count = DATA.recipes.filter(r => r.category === c.id).length;
-              return `
-                <button data-action="cat" data-cat="${c.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.selectedCategory === c.id ? "bg-[var(--foreground)] text-[var(--background)]" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]"}">
-                  ${escapeHtml(c.name)} (${count})
+              ${showMenu ? `
+                <button data-action="cat" data-cat="all" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 whitespace-nowrap">
+                  Ver todas (${DATA.recipes.length})
                 </button>
-              `;
-            }).join("")}
+              ` : ""}
+            </div>
           </div>
 
-          ${filtered.length === 0 ? `
-            <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-8 text-center space-y-2">
-              <div class="text-sm font-bold">Esta categoría está lista para estrenar</div>
-              <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Mandame otro link de Osta, YouTube o tus notas sueltas en el chat para sumar la primera receta acá.</p>
-            </div>
-          ` : `
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              ${filtered.map(r => {
-                const catName = (DATA.categories.find(c => c.id === r.category) || {}).name || "";
+          ${showMenu ? `
+            <!-- LEVEL 1: CATEGORY MENU GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${DATA.categories.map(c => {
+                const count = DATA.recipes.filter(r => r.category === c.id).length;
+                const catSvg = CATEGORY_SVGS[c.id] || CATEGORY_SVGS.principales;
                 return `
-                  <div data-action="open-recipe" data-id="${r.id}" class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition flex flex-col">
-                    <div class="aspect-[4/3] w-full relative overflow-hidden">
-                      ${renderHeroVisual(r)}
-                      <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)]">${escapeHtml(catName)}</span>
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-                      <div class="space-y-1">
-                        <h2 class="text-base font-bold">${escapeHtml(r.title)}</h2>
-                        <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${escapeHtml(r.subtitle)}</p>
+                  <button data-action="cat" data-cat="${c.id}" class="text-left group bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-5 shadow-sm hover:shadow-md hover:border-[var(--primary)]/50 transition flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="w-16 h-16 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center group-hover:scale-105 transition">
+                        ${catSvg}
                       </div>
-                      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
-                        <span>🍴 ${r.baseServings} · ⏱ ${escapeHtml(r.totalTime)}</span>
-                        <span class="font-bold text-[var(--foreground)]">Cocinar →</span>
-                      </div>
+                      <span class="px-3 py-1 rounded-full text-xs font-bold ${count > 0 ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "bg-[var(--secondary)] text-[var(--muted-foreground)]"}">
+                        ${count > 0 ? `${count} ${count === 1 ? "receta" : "recetas"}` : "Por estrenar"}
+                      </span>
                     </div>
-                  </div>
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-lg font-bold tracking-tight group-hover:text-[var(--primary)] transition">${escapeHtml(c.name)}</h2>
+                        <span class="text-sm font-bold text-[var(--muted-foreground)] group-hover:text-[var(--primary)] group-hover:translate-x-0.5 transition">→</span>
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(c.description)}</p>
+                    </div>
+                  </button>
                 `;
               }).join("")}
             </div>
+          ` : `
+            <!-- Quick Category Switcher Bar -->
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1">
+              <button data-action="cat" data-cat="all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${state.selectedCategory === "all" || isSearching && !state.selectedCategory ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
+                Todas (${DATA.recipes.length})
+              </button>
+              ${DATA.categories.map(c => {
+                const count = DATA.recipes.filter(r => r.category === c.id).length;
+                return `
+                  <button data-action="cat" data-cat="${c.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${state.selectedCategory === c.id ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
+                    ${escapeHtml(c.name)} (${count})
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- LEVEL 2: RECIPES GRID -->
+            ${filtered.length === 0 ? `
+              <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-8 text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center">
+                  ${activeCatObj && CATEGORY_SVGS[activeCatObj.id] ? CATEGORY_SVGS[activeCatObj.id] : CATEGORY_SVGS.principales}
+                </div>
+                <div class="text-sm font-bold">Esta categoría está lista para estrenar</div>
+                <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Pasame un link, una foto o tus notas en Antigravity para sumar la primera receta acá.</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${filtered.map(r => {
+                  const catName = (DATA.categories.find(c => c.id === r.category) || {}).name || "";
+                  return `
+                    <div data-action="open-recipe" data-id="${r.id}" class="group bg-[var(--card)] border border-[var(--card-border)] rounded-3xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md hover:border-[var(--primary)]/40 transition flex flex-col">
+                      <div class="aspect-[4/3] w-full relative overflow-hidden bg-[var(--secondary)]">
+                        ${renderHeroVisual(r)}
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)]/95 border border-[var(--card-border)]">${escapeHtml(catName)}</span>
+                      </div>
+                      <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div class="space-y-1">
+                          <h2 class="text-base font-bold group-hover:text-[var(--primary)] transition">${escapeHtml(r.title)}</h2>
+                          <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${escapeHtml(r.subtitle)}</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+                          <span>🍴 ${r.baseServings} · ⏱ ${escapeHtml(r.totalTime)}</span>
+                          <span class="font-bold text-[var(--primary)]">Cocinar →</span>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
           `}
         </div>
       `;
@@ -1486,7 +1614,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h1 class="text-2xl font-bold tracking-tight">Lista de Compras</h1>
             ${categories.length > 0 ? `
-              <button data-action="copy-shopping" class="px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%); color: #FFFFFF;">
+              <button data-action="copy-shopping" class="px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="background: var(--primary); color: var(--primary-foreground);">
                 Copiar para WhatsApp / Notas
               </button>
             ` : ""}
@@ -1600,7 +1728,7 @@
 
       if (action === "rail") {
         const t = btn.dataset.target;
-        if (t === "browse") { state.view = "browse"; }
+        if (t === "home" || t === "browse") { state.view = "browse"; state.selectedCategory = null; state.search = ""; state.freezerOnly = false; }
         else if (t === "recipe") { state.view = "recipe"; state.cookMode = "full"; }
         else if (t === "mesada") { state.view = "recipe"; state.cookMode = "step"; }
         else if (t === "shopping") { state.view = "shopping"; }
@@ -1608,6 +1736,9 @@
       } else if (action === "toggle-theme") {
         state.darkMode = !state.darkMode;
         localStorage.setItem("recetario_theme", state.darkMode ? "dark" : "light");
+        render();
+      } else if (action === "clear-search") {
+        state.search = "";
         render();
       } else if (action === "photo-prev" || action === "photo-next") {
         const r = DATA.recipes.find(x => x.id === btn.dataset.id);
@@ -1622,7 +1753,8 @@
       } else if (action === "wake-lock") {
         toggleWakeLock();
       } else if (action === "cat") {
-        state.selectedCategory = btn.dataset.cat;
+        state.selectedCategory = btn.dataset.cat === "menu" ? null : btn.dataset.cat;
+        if (btn.dataset.cat === "menu") { state.search = ""; state.freezerOnly = false; }
         render();
       } else if (action === "toggle-freezer") {
         state.freezerOnly = !state.freezerOnly;
