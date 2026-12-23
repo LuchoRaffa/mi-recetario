@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Recetario — Modo Cocina</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="theme-color" content="#18181B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Recetario" />
+  <style>
+    :root {
+      --background: #F8F8FA;
+      --card: #FFFFFF;
+      --card-border: #EFEFF3;
+      --border: #DCDCE2;
+      --foreground: #18181B;
+      --muted-foreground: #71717A;
+      --primary: #18181B;
+      --primary-foreground: #FFFFFF;
+      --secondary: #F3F3F6;
+      --secondary-foreground: #18181B;
+      --warning: #D97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #121215;
+        --card: #1C1C21;
+        --card-border: #2B2B33;
+        --border: #3B3B45;
+        --foreground: #F4F4F6;
+        --muted-foreground: #A1A1AA;
+        --primary: #F4F4F6;
+        --primary-foreground: #121215;
+        --secondary: #27272F;
+        --secondary-foreground: #F4F4F6;
+        --warning: #F59E0B;
+      }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Shared SVG Gradients for Ingredient & Dish Illustrations -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <linearGradient id="osta-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FF5864"/>
+        <stop offset="55%" stop-color="#F650A0"/>
+        <stop offset="100%" stop-color="#C964F8"/>
+      </linearGradient>
+      <linearGradient id="g-shrimp" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FF9A76"/>
+        <stop offset="55%" stop-color="#FF6347"/>
+        <stop offset="100%" stop-color="#D9381E"/>
+      </linearGradient>
+      <linearGradient id="g-garlic" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFDF9"/>
+        <stop offset="65%" stop-color="#EFE6D8"/>
+        <stop offset="100%" stop-color="#D3C0AE"/>
+      </linearGradient>
+      <linearGradient id="g-oil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E6D84A"/>
+        <stop offset="100%" stop-color="#9A9B1C"/>
+      </linearGradient>
+      <linearGradient id="g-chili" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FF4B3E"/>
+        <stop offset="65%" stop-color="#D61C15"/>
+        <stop offset="100%" stop-color="#8F0D09"/>
+      </linearGradient>
+      <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#B97A4B"/>
+        <stop offset="100%" stop-color="#754624"/>
+      </linearGradient>
+      <linearGradient id="g-paprika" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E94E24"/>
+        <stop offset="100%" stop-color="#A8290C"/>
+      </linearGradient>
+      <linearGradient id="g-meat" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E05A5A"/>
+        <stop offset="100%" stop-color="#9B2C2C"/>
+      </linearGradient>
+      <linearGradient id="g-onion" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F4B860"/>
+        <stop offset="100%" stop-color="#B86B23"/>
+      </linearGradient>
+      <linearGradient id="g-carrot" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FF9233"/>
+        <stop offset="100%" stop-color="#E0530C"/>
+      </linearGradient>
+      <linearGradient id="g-wine" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#9E1B40"/>
+        <stop offset="100%" stop-color="#52091E"/>
+      </linearGradient>
+      <linearGradient id="g-bread" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D99143"/>
+        <stop offset="100%" stop-color="#9C5B1D"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="app" class="min-h-full"></div>
+
+  <script>
+    const DATA = {
+      docId: "1w7zEximjLLjHEvJYaBJ7M7HdU8Eq70YvecGPa36C88s",
+      docUrl: "https://docs.google.com/document/d/1w7zEximjLLjHEvJYaBJ7M7HdU8Eq70YvecGPa36C88s/edit?tab=t.0",
+      categories: [
+        { id: "entradas", name: "Entradas y Tapas", tabId: "t.sxv54juk4xwg", description: "Picadas, cazuelas chicas, tapeo y entradas para compartir." },
+        { id: "principales", name: "Platos Principales", tabId: "t.4wt7geg90iiy", description: "Carnes, guisos, pastas, salteados y platos de horno." },
+        { id: "panificados", name: "Panificados y Masas", tabId: "t.23p3ie49u8om", description: "Masa madre, baguettes, pan pita, empanadas y masas caseras." },
+        { id: "guarniciones", name: "Guarniciones y Salsas", tabId: "t.8fs3fxxnz813", description: "Papas, verduras al horno, arroces, aderezos y salsas." },
+        { id: "desayunos", name: "Desayunos y Básicos", tabId: "t.dw5twoirraxo", description: "Yogur casero, preparaciones base y congelables." }
+      ],
+      recipes: [
+        {
+          id: "gambas-al-ajillo",
+          title: "Gambas al ajillo",
+          category: "entradas",
+          tabId: "t.sxv54juk4xwg",
+          photoKey: "gambas",
+          heroArt: "gambas",
+          subtitle: "Las medidas están hechas para una tapa de gambas, o sea poquitos, una cazuela.",
+          sourceName: "Osta",
+          sourceUrl: "https://ostarecipes.com/s/recipes/B1eksOxiWn0oYWWu9ggq",
+          prepTime: "10 min",
+          cookTime: "10 min",
+          totalTime: "20 min",
+          utensil: "Sartén / Cazuela",
+          freezer: false,
+          freezerNote: "Al momento",
+          baseServings: 2,
+          servingsLabel: "porciones",
+          ingredientGroups: [
+            {
+              group: null,
+              items: [
+                { id: "gam-cam", icon: "shrimp", name: "de camarones/gambas", shopName: "Camarones o gambas", amount: 250, unit: "g", shopCategory: "Pescadería" },
+                { id: "gam-ajo", icon: "garlic", name: "o 4 dientes de ajo", shopName: "Dientes de ajo", amount: 3, unit: "dientes", shopCategory: "Verdulería" },
+                { id: "gam-oliva", icon: "olive_oil", name: "Aceite de oliva", shopName: "Aceite de oliva", amount: null, unit: "", shopCategory: "Almacén" },
+                { id: "gam-aji", icon: "chili", name: "Ají molido", shopName: "Ají molido", amount: null, unit: "", shopCategory: "Especias" },
+                { id: "gam-pim", icon: "paprika", name: "Pimentón (y perejil opcional)", shopName: "Pimentón", amount: null, unit: "", shopCategory: "Especias" }
+              ]
+            }
+          ],
+          steps: [
+            { text: "Cortá el ajo en láminas gruesas y uniformes.", timers: [] },
+            { text: "Colocá en una sartén un buen chorro de aceite de oliva y en frío echá el ajo.", timers: [] },
+            { text: "A fuego bajo dejá que se extraiga el sabor del ajo removiendo constantemente.", timers: [] },
+            { text: "Una vez que el aceite burbujee, echá un poco de ají molido.", timers: [] },
+            { text: "Una vez se empiecen a dorar los bordes de los ajos, echá los camarones y doralos por 2 a 3 min.", timers: [{ label: "Dorar gambas", seconds: 150 }] },
+            { text: "Serví los camarones con el aceite y el ajo y condimentá por encima con pimentón y/o perejil.", timers: [] }
+          ],
+          notes: [
+            "Las medidas rinden una cazuela chica tipo tapa para 2; duplicar o triplicar si va como plato principal.",
+            "Arrancar el ajo en aceite frío a fuego bajo evita que se queme y amargue."
+          ]
+        },
+        {
+          id: "paella-tio-diego",
+          title: "Paella",
+          category: "principales",
+          tabId: "t.4wt7geg90iiy",
+          photoKey: "paella",
+          heroArt: "gambas",
+          subtitle: "Receta heredada del tío Diego.",
+          sourceName: "Osta",
+          sourceUrl: "https://ostarecipes.com/s/recipes/IKu82mB7RhbKnAyXRzGE",
+          prepTime: "30 min",
+          cookTime: "1 h",
+          totalTime: "1 h 30 min",
+          utensil: "Paellera",
+          freezer: false,
+          freezerNote: "Al momento",
+          baseServings: 10,
+          servingsLabel: "porciones",
+          ingredientGroups: [
+            {
+              group: "Sofrito y arroz",
+              items: [
+                { id: "pae-arroz", icon: "rice", name: "de arroz", shopName: "Arroz", amount: 1000, unit: "g", shopCategory: "Almacén" },
+                { id: "pae-ceb", icon: "onion", name: "cebollas picadas", shopName: "Cebollas", amount: 4, unit: "u.", shopCategory: "Verdulería" },
+                { id: "pae-ajo", icon: "garlic", name: "de ajo picados", shopName: "Dientes de ajo", amount: 3, unit: "dientes", shopCategory: "Verdulería" },
+                { id: "pae-aceite", icon: "olive_oil", name: "Un buen chorro de aceite de oliva", shopName: "Aceite de oliva", amount: null, unit: "", shopCategory: "Almacén" },
+                { id: "pae-caldo", icon: "broth", name: "de caldo de pescado o verdura", shopName: "Caldo de pescado / verdura", amount: 2000, unit: "ml", shopCategory: "Pescadería" },
+                { id: "pae-cond", icon: "saffron", name: "Sal, pimienta, pimentón, azafrán y condimento para paella", shopName: "Azafrán y condimento paella", amount: null, unit: "", shopCategory: "Especias" },
+                { id: "pae-limon", icon: "lemon", name: "limones cortados", shopName: "Limones", amount: 4, unit: "u.", shopCategory: "Verdulería" }
+              ]
+            },
+            {
+              group: "Mariscos",
+              items: [
+                { id: "pae-cal", icon: "squid", name: "tubos de calamar (anillas + tentáculos)", shopName: "Tubos de calamar", amount: 3, unit: "u.", shopCategory: "Pescadería" },
+                { id: "pae-cam", icon: "shrimp", name: "de camarones", shopName: "Camarones", amount: 250, unit: "g", shopCategory: "Pescadería" },
+                { id: "pae-berb", icon: "shellfish", name: "de berberechos", shopName: "Berberechos", amount: 250, unit: "g", shopCategory: "Pescadería" },
+                { id: "pae-mej", icon: "shellfish", name: "de mejillones con valva (o 250 g sin valva)", shopName: "Mejillones", amount: 400, unit: "g", shopCategory: "Pescadería" },
+                { id: "pae-lang", icon: "shrimp", name: "langostinos enteros", shopName: "Langostinos enteros", amount: 8, unit: "u.", shopCategory: "Pescadería" }
+              ]
+            }
+          ],
+          steps: [
+            { text: "Echá un buen chorro de aceite de oliva y sofreí la cebolla y el ajo previamente picados.", timers: [{ label: "Rehogar cebolla", seconds: 300 }] },
+            { text: "5 minutos después de echar la cebolla, sumá los calamares en anillas y sus tentáculos. Condimentá con sal, pimienta y condimento para pescado.", timers: [] },
+            { text: "Una vez dorada la cebolla, incorporá berberechos y mejillones y condimentá abundantemente. Dorá por 5 minutos.", timers: [{ label: "Dorar mariscos", seconds: 300 }] },
+            { text: "Incorporá todo el arroz y dorá durante 5 minutos.", timers: [{ label: "Dorar arroz", seconds: 300 }] },
+            { text: "Incorporá 1 litro de caldo desglasando el fondo si es posible y revolviendo. Condimentá bien.", timers: [] },
+            { text: "Una vez absorbido, agregá 1 litro más de caldo o agua y volvé a condimentar.", timers: [] },
+            { text: "Cuando absorba el caldo, probá el grano: si el arroz está listo pasá al siguiente paso; si no, sumá un poco más de caldo.", timers: [] },
+            { text: "Agregá los camarones y revolvé. Inmediatamente acomodá los langostinos; esperá 2 minutos y dalos vuelta.", timers: [{ label: "Langostinos 2m", seconds: 120 }] },
+            { text: "Apagá el fuego, acomodá los limones cortados y espolvoreá azafrán por encima. Esperá 5 minutos de reposo y serví (opcional: golpe de horno).", timers: [{ label: "Reposo 5m", seconds: 300 }] }
+          ],
+          notes: [
+            "El limón le da mucho gusto: es fundamental.",
+            "El caldo casero (con pescado, verdura, restos del pescado y recortes de verduras) es opcional pero muy recomendado."
+          ]
+        },
+        {
+          id: "risotto-de-calabaza",
+          title: "Risotto de calabaza",
+          category: "principales",
+          tabId: "t.4wt7geg90iiy",
+          photoKey: "risotto",
+          heroArt: "yogur",
+          subtitle: "Arroz carnaroli cremoso con puré de anco asado al horno, mantecado con parmesano y queso azul por encima.",
+          sourceName: "Osta",
+          sourceUrl: "https://ostarecipes.com/s/recipes/waiqE06fMFNR0nhxFjiF",
+          prepTime: "30 min",
+          cookTime: "1 h 20 min",
+          totalTime: "1 h 50 min",
+          utensil: "Horno + Olla",
+          freezer: false,
+          freezerNote: "Al momento",
+          baseServings: 6,
+          servingsLabel: "porciones",
+          ingredientGroups: [
+            {
+              group: null,
+              items: [
+                { id: "ris-arr", icon: "rice", name: "de arroz carnaroli", shopName: "Arroz carnaroli", amount: 700, unit: "g", shopCategory: "Almacén" },
+                { id: "ris-anc", icon: "pumpkin", name: "ancos de calabaza", shopName: "Ancos de calabaza", amount: 2, unit: "u.", shopCategory: "Verdulería" },
+                { id: "ris-ceb", icon: "onion", name: "cebollas medianas (bien chiquitas)", shopName: "Cebollas medianas", amount: 3, unit: "u.", shopCategory: "Verdulería" },
+                { id: "ris-ajo", icon: "garlic", name: "de ajo", shopName: "Dientes de ajo", amount: 6, unit: "dientes", shopCategory: "Verdulería" },
+                { id: "ris-man", icon: "butter", name: "de manteca", shopName: "Manteca", amount: 100, unit: "g", shopCategory: "Panadería y Lácteos" },
+                { id: "ris-cal", icon: "broth", name: "calditos de verdura", shopName: "Calditos de verdura", amount: 2, unit: "u.", shopCategory: "Almacén" },
+                { id: "ris-par", icon: "cheese", name: "de parmesano rallado", shopName: "Queso parmesano", amount: 200, unit: "g", shopCategory: "Panadería y Lácteos" },
+                { id: "ris-azu", icon: "cheese", name: "Queso azul para servir por encima", shopName: "Queso azul", amount: null, unit: "", shopCategory: "Panadería y Lácteos" }
+              ]
+            }
+          ],
+          steps: [
+            { text: "Cortá la calabaza en mitades y cocinala a horno fuerte por 1 hora apoyada boca abajo (sobre su interior). Una vez cocida, pisala como puré puro (sin leche ni manteca).", timers: [{ label: "Hornear anco", seconds: 3600 }] },
+            { text: "Picá la cebolla bien bien chiquita y picá el ajo.", timers: [] },
+            { text: "Echá en la sartén u olla un chorro de aceite de oliva y un poco de manteca. Cociná la cebolla y el ajo hasta que apenas doren.", timers: [] },
+            { text: "Una vez dorada la cebolla, colocá el arroz y nacaralo por 1 minuto.", timers: [{ label: "Nacarar arroz", seconds: 60 }] },
+            { text: "Andá agregando caldo caliente procurando que siempre cubra el arroz y sin dejar de revolver (~20 min en total).", timers: [{ label: "Risotto mitad 1", seconds: 600 }, { label: "Risotto mitad 2", seconds: 600 }] },
+            { text: "A mitad de cocción del arroz, agregá el puré de calabaza.", timers: [] },
+            { text: "Apagá el fuego y mantecá colocando la manteca restante y el parmesano.", timers: [] },
+            { text: "Serví con queso azul desgranado por encima.", timers: [] }
+          ],
+          notes: [
+            "La cebolla tiene que estar picada bien, bien chiquita."
+          ]
+        },
+        {
+          id: "lasana-de-carne",
+          title: "Lasaña de carne",
+          category: "principales",
+          tabId: "t.4wt7geg90iiy",
+          photoKey: null,
+          heroArt: "lasana",
+          subtitle: "Típica lasaña clásica de carne con salsa bolognesa, salsa blanca y gratinado de reggianito.",
+          sourceName: "Osta",
+          sourceUrl: "https://ostarecipes.com/s/recipes/pvdQh3UdMQJVhBodBtB2",
+          prepTime: "30 min",
+          cookTime: "1 h 30 min",
+          totalTime: "2 h",
+          utensil: "Fuente de horno",
+          freezer: true,
+          freezerNote: "Apto freezer",
+          baseServings: 3,
+          servingsLabel: "porciones",
+          ingredientGroups: [
+            {
+              group: "Salsa bolognesa",
+              items: [
+                { id: "las-car", icon: "meat", name: "de roast beef (a cuchillo o picado)", shopName: "Roast beef", amount: 500, unit: "g", shopCategory: "Carnicería" },
+                { id: "las-tom", icon: "tomato", name: "Tomate triturado", shopName: "Tomate triturado", amount: null, unit: "", shopCategory: "Almacén" },
+                { id: "las-ceb", icon: "onion", name: "cebollas", shopName: "Cebollas", amount: 3, unit: "u.", shopCategory: "Verdulería" },
+                { id: "las-mor", icon: "bell_pepper", name: "morrón", shopName: "Morrón", amount: 1, unit: "u.", shopCategory: "Verdulería" },
+                { id: "las-zan", icon: "carrot", name: "zanahoria", shopName: "Zanahoria", amount: 1, unit: "u.", shopCategory: "Verdulería" },
+                { id: "las-con", icon: "paprika", name: "Pimentón, orégano y ají molido", shopName: "Pimentón, orégano y ají molido", amount: null, unit: "", shopCategory: "Especias" }
+              ]
+            },
+            {
+              group: "Salsa blanca",
+              items: [
+                { id: "las-lec", icon: "milk", name: "de leche tibia", shopName: "Leche", amount: 500, unit: "ml", shopCategory: "Panadería y Lácteos" },
+                { id: "las-man", icon: "butter", name: "de manteca", shopName: "Manteca", amount: 50, unit: "g", shopCategory: "Panadería y Lácteos" },
+                { id: "las-har", icon: "flour", name: "de harina", shopName: "Harina", amount: 50, unit: "g", shopCategory: "Almacén" },
+                { id: "las-nue", icon: "saffron", name: "Nuez moscada, sal y pimienta", shopName: "Nuez moscada", amount: null, unit: "", shopCategory: "Especias" }
+              ]
+            },
+            {
+              group: "Armado",
+              items: [
+                { id: "las-tap", icon: "pasta", name: "Tapas de lasaña (hidratadas)", shopName: "Tapas de lasaña", amount: null, unit: "", shopCategory: "Almacén" },
+                { id: "las-que", icon: "cheese", name: "Queso Reggianito", shopName: "Queso Reggianito", amount: null, unit: "", shopCategory: "Panadería y Lácteos" }
+              ]
+            }
+          ],
+          steps: [
+            { text: "Salsa bolognesa: dorá la carne a fuego fuerte (previamente cortada a cuchillo o picada).", timers: [] },
+            { text: "Sofreí la cebolla, el morrón y la zanahoria hasta que estén transparentes.", timers: [] },
+            { text: "Reincorporá la carne, echá el tomate triturado y cociná hasta que reduzca. Condimentá.", timers: [] },
+            { text: "Salsa blanca: a fuego medio derretí la manteca, incorporá de golpe toda la harina y mezclá constantemente durante 2 min hasta que esté dorado e integrado.", timers: [{ label: "Cocinar roux", seconds: 120 }] },
+            { text: "Incorporá la leche tibia de a poco dejando que homogeneice en cada tanda. Cociná hasta que espese, salpimentá y condimentá con nuez moscada.", timers: [] },
+            { text: "Armado: poné un poco de salsa en el fondo de la fuente y armá capas de tapa de lasaña (hidratadas), salsa bolognesa, salsa blanca y reggianito.", timers: [] },
+            { text: "Terminá con tapa de lasaña, salsa blanca y queso, y gratiná por 15 min.", timers: [{ label: "Gratinar 15m", seconds: 900 }] }
+          ],
+          notes: [
+            "En Osta no tenía foto cargada todavía (se muestra ilustración del plato)."
+          ]
+        },
+        {
+          id: "albondigas-salsa-espanola",
+          title: "Albóndigas en salsa española",
+          category: "principales",
+          tabId: "t.4wt7geg90iiy",
+          heroArt: "albondigas",
+          subtitle: "Masa casera sin huevo con salsa reducida de verduras caramelizadas, vino tinto y caldo.",
+          sourceName: "Eric Lahuerta",
+          sourceUrl: "http://www.youtube.com/watch?v=X-njzuMB4ZA",
+          prepTime: "25 min",
+          cookTime: "50 min",
+          totalTime: "1 h 15 min",
+          utensil: "Cazuela + Mixer",
+          freezer: true,
+          freezerNote: "Apto freezer",
+          baseServings: 6,
+          servingsLabel: "porciones",
+          ingredientGroups: [
+            {
+              group: "Para las albóndigas",
+              items: [
+                { id: "alb-carne", icon: "meat", name: "de carne picada", shopName: "Carne picada", amount: 1000, unit: "g", shopCategory: "Carnicería" },
+                { id: "alb-ajo", icon: "garlic", name: "de ajo picados", shopName: "Dientes de ajo", amount: 3, unit: "dientes", shopCategory: "Verdulería" },
+                { id: "alb-mostaza", icon: "mustard", name: "de mostaza", shopName: "Mostaza", amount: 2, unit: "cdas", shopCategory: "Almacén" },
+                { id: "alb-pan", icon: "bread", name: "de miga de pan (remojada en leche, sin huevo)", shopName: "Miga de pan", amount: 80, unit: "g", shopCategory: "Panadería y Lácteos" },
+                { id: "alb-leche", icon: "milk", name: "Leche para remojar el pan", shopName: "Leche", amount: null, unit: "", shopCategory: "Panadería y Lácteos" },
+                { id: "alb-cond", icon: "paprika", name: "Pimentón, nuez moscada (o baharat), orégano/tomillo", shopName: "Condimentos", amount: null, unit: "", shopCategory: "Especias" },
+                { id: "alb-harina", icon: "flour", name: "Harina común (capa fina para enharinar)", shopName: "Harina común", amount: null, unit: "", shopCategory: "Almacén" },
+                { id: "alb-aceite1", icon: "olive_oil", name: "Aceite para sellar", shopName: "Aceite", amount: null, unit: "", shopCategory: "Almacén" }
+              ]
+            },
+            {
+              group: "Para la salsa española",
+              items: [
+                { id: "alb-cebolla", icon: "onion", name: "cebollas", shopName: "Cebollas", amount: 2, unit: "u.", shopCategory: "Verdulería" },
+                { id: "alb-zanahoria", icon: "carrot", name: "zanahorias", shopName: "Zanahorias", amount: 2, unit: "u.", shopCategory: "Verdulería" },
+                { id: "alb-vino", icon: "wine", name: "de vino tinto", shopName: "Vino tinto", amount: 400, unit: "ml", shopCategory: "Almacén" },
+                { id: "alb-caldo", icon: "broth", name: "de caldo de carne", shopName: "Caldo de carne", amount: 1000, unit: "ml", shopCategory: "Almacén" },
+                { id: "alb-oliva", icon: "olive_oil", name: "Aceite de oliva (o aceite limpio del sellado)", shopName: "Aceite de oliva", amount: null, unit: "", shopCategory: "Almacén" },
+                { id: "alb-salpim", icon: "salt_pepper", name: "Sal y pimienta negra recién molida", shopName: "Sal y pimienta negra", amount: null, unit: "", shopCategory: "Especias" }
+              ]
+            }
+          ],
+          steps: [
+            { text: "Remojá el pan en leche unos minutos. En un bowl grande, mezclá la carne picada con el ajo, la mostaza, los condimentos y el pan remojado. Amasá bien 2 a 3 minutos para que la proteína ligue.", timers: [{ label: "Amasar mezcla", seconds: 180 }] },
+            { text: "Frotate apenas un poco de aceite en las manos para armar las albóndigas lisas y sin poros. Pasalas por harina común y sacudí bien para que quede una capa muy finita.", timers: [] },
+            { text: "Calentá bien una cazuela o sartén ancha con aceite y sellá las albóndigas en tandas girándolas para dorar por todos lados. Retiralas apenas tomen color.", timers: [] },
+            { text: "Cortá las cebollas y las zanahorias en trozos grandes (2–3 cm). En la cazuela limpia con parte del aceite recuperado, cocinalas con sal y pimienta unos 30 minutos hasta caramelizar.", timers: [{ label: "Caramelizar sofrito", seconds: 1800 }] },
+            { text: "Subí el fuego, volcá el vino tinto y dejá evaporar el alcohol 2 a 3 minutos. Sumá el caldo, llevá a hervor y cociná entre 5 y 10 minutos.", timers: [{ label: "Evaporar alcohol", seconds: 180 }, { label: "Hervor con caldo", seconds: 480 }] },
+            { text: "Procesá toda la salsa con mixer hasta que quede bien fina y pasala por un colador de malla fina de vuelta a la cazuela para lograr textura lisa y brillante.", timers: [] },
+            { text: "Devolvé las albóndigas a la cazuela con la salsa, integrá suavemente y cociná 5 minutos a fuego bajo para terminar la cocción.", timers: [{ label: "Cocción final", seconds: 300 }] }
+          ],
+          notes: [
+            "El pan con leche se puede dejar preparado en la heladera de un día para el otro sin problema.",
+            "Versión adaptada sin puerro ni tomate en la salsa (solo cebolla y zanahoria).",
+            "De un día para el otro reposadas en la heladera toman todavía más sabor."
+          ]
+        },
+        {
+          id: "yogur-casero-yogurtera",
+          title: "Yogur casero en yogurtera",
+          category: "desayunos",
+          tabId: "t.dw5twoirraxo",
+          heroArt: "yogur",
+          subtitle: "Cremoso, suave y sin exceso de suero. Fermentación controlada a 44 °C.",
+          sourceName: null,
+          sourceUrl: null,
+          prepTime: "10 min",
+          cookTime: "12 hs",
+          totalTime: "12 h + frío",
+          utensil: "Yogurtera",
+          freezer: false,
+          freezerNote: "5–7 días heladera",
+          baseServings: 7,
+          servingsLabel: "frascos",
+          ingredientGroups: [
+            {
+              group: null,
+              items: [
+                { id: "yog-leche", icon: "milk", name: "de leche entera (a temp. ambiente o entibiada)", shopName: "Leche entera", amount: 1000, unit: "ml", shopCategory: "Panadería y Lácteos" },
+                { id: "yog-ferm", icon: "yogurt", name: "de yogur natural firme (fermento iniciador)", shopName: "Yogur natural firme", amount: 125, unit: "g", shopCategory: "Panadería y Lácteos" },
+                { id: "yog-opc", icon: "vanilla_sweet", name: "Esencia de vainilla y endulzante (opcional al final)", shopName: "Esencia de vainilla", amount: null, unit: "", shopCategory: "Almacén" }
+              ]
+            }
+          ],
+          steps: [
+            { text: "Integrá el yogur iniciador con un poco de leche hasta disolver grumos y luego sumá el resto de la leche sin batir de más.", timers: [] },
+            { text: "Repartí en los frascos de la yogurtera y fermentá a 44 °C durante 12 horas sin mover los frascos.", timers: [{ label: "Fermentación 44 °C", seconds: 43200 }] },
+            { text: "Al terminar, sacá los frascos y dejalos reposar 30 a 45 minutos a temperatura ambiente antes de llevarlos a la heladera.", timers: [{ label: "Reposo ambiente", seconds: 2100 }] },
+            { text: "Refrigerá entre 4 y 6 horas para que tome cuerpo. Agregá la esencia de vainilla o el endulzante recién después de la fermentación.", timers: [{ label: "Frío en heladera", seconds: 14400 }] }
+          ],
+          notes: [
+            "Meter los frascos calientes directo a la heladera genera más suero; el reposo de 30–45 min a temperatura ambiente mejora bastante la textura."
+          ]
+        }
+      ]
+    };
+
+    // Rich custom painted-style SVG ingredient illustrations (Osta style!)
+    const INGREDIENT_SVGS = {
+      shrimp: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="10" ry="2.2" fill="currentColor" opacity="0.08"/>
+          <path d="M24 9c-6.5-1.5-13 2.5-13.5 9.2-.4 5.5 3.8 9.8 9.5 9.8 3.5 0 6-1.8 6-3.8 0-1.6-1.4-2.6-3.2-2.4-1.8.2-3.8-.8-3.8-3 0-2.4 2.2-4 5.2-3.6 2.2.3 4.3-.9 4.3-3 0-1.8-1.9-2.8-4.5-3.2z" fill="url(#g-shrimp)"/>
+          <path d="M12.2 14.5c2.2 1 4.2 1.5 6 .8M11 19.2c2.3.5 4.5.3 6.2-.7M13.5 24c1.8-.4 3.4-1.4 4.5-2.6" stroke="#FFF3EC" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+          <path d="M24.5 25.5l4.2 2.8-1.5-4.3 3.3-1.2-4.2-1.2" fill="#E04328"/>
+          <circle cx="25.5" cy="11.3" r="1.1" fill="#1F1A1C"/>
+          <path d="M27.8 10.2c2.5-1.2 4.5-.8 5.8.4" stroke="#FF7A59" stroke-width="1" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      garlic: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="10" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M17 7c-.5 3.5-7.5 6.5-7.5 13.5 0 4.5 3.6 7.5 8 7.5s8-3 8-7.5C25.5 13.5 18.5 10.5 18 7h-1z" fill="url(#g-garlic)" stroke="#C8B4A0" stroke-width="0.9"/>
+          <path d="M17.5 8.5c-2.5 4.5-3.2 9.5-2.2 19M17.5 8.5c2.5 4.5 3.2 9.5 2.2 19" stroke="#CBB7A4" stroke-width="0.9" fill="none"/>
+          <path d="M16.5 5.2l1 2.2 1.2-2.2" stroke="#9C8570" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M24 20.5c2.6-.5 4.8 1.5 4.5 4.2-.3 2.5-2.8 4-5.2 3.4-1.8-.4-2.6-2-2.2-4 .4-1.9 1.3-3.2 2.9-3.6z" fill="#F7EFE4" stroke="#BFA893" stroke-width="0.9"/>
+        </svg>`,
+      olive_oil: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="31" rx="8" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <rect x="15.8" y="4.5" width="4.4" height="3.2" rx="1" fill="#B57B4C"/>
+          <path d="M15.2 7.5h5.6l.8 4.5c3.4 1.6 5.4 4.8 5.4 9.2 0 4.8-2.6 8.3-9 8.3s-9-3.5-9-8.3c0-4.4 2-7.6 5.4-9.2l.8-4.5z" fill="#F4F7EE" stroke="#CBD2BE" stroke-width="1"/>
+          <path d="M10.5 20.5c0-3.2 1.8-5.8 4.8-7h5.4c3 1.2 4.8 3.8 4.8 7 0 4.1-2.1 7.2-7.5 7.2s-7.5-3.1-7.5-7.2z" fill="url(#g-oil)"/>
+          <path d="M13 16.5c-.8 1.8-1 4-.5 6.2" stroke="#FFFCE0" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+          <ellipse cx="24.5" cy="26.5" rx="3.2" ry="2.3" transform="rotate(-22 24.5 26.5)" fill="#6C8E23"/>
+          <circle cx="23.8" cy="25.9" r="0.7" fill="#A9C95D"/>
+        </svg>`,
+      chili: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <path d="M25.5 9.5c1.8-2.2 3.2-3 4.8-2.5" stroke="#4D8B31" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+          <path d="M23.2 9.2c1.4-.6 3 .2 3.4 1.6.8 2.8-1.4 8.2-6.2 13-4.6 4.5-10.2 5.8-12.6 4.4-.9-.5-.7-1.6.4-2.1 3.8-1.8 7.5-5.1 10.5-9.8 1.8-2.8 2.8-6.2 4.5-7.1z" fill="url(#g-chili)"/>
+          <path d="M23 12.2c-1.5 3.4-4.2 7.2-8.2 10.2" stroke="#FF9B94" stroke-width="1.3" stroke-linecap="round" opacity="0.7" fill="none"/>
+        </svg>`,
+      paprika: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="10.5" ry="2.2" fill="currentColor" opacity="0.09"/>
+          <path d="M8.5 16.5c1.5-5.2 6-7.8 9.5-7.8s8 2.6 9.5 7.8H8.5z" fill="url(#g-paprika)"/>
+          <path d="M13 13c1.8-1.5 3.4-2.1 5-2.1" stroke="#FF8A65" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+          <path d="M6.8 16.5h22.4c-.5 7.2-4.8 11.8-11.2 11.8S7.3 23.7 6.8 16.5z" fill="url(#g-wood)"/>
+          <ellipse cx="18" cy="16.5" rx="11.2" ry="2.6" fill="#8C532B"/>
+          <ellipse cx="18" cy="16.2" rx="9.8" ry="2" fill="url(#g-paprika)"/>
+        </svg>`,
+      meat: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="11" ry="2.2" fill="currentColor" opacity="0.08"/>
+          <path d="M8 17c.8-5 5.2-8.2 10-8.2s9.2 3.2 10 8.2H8z" fill="url(#g-meat)"/>
+          <circle cx="14" cy="13.5" r="1" fill="#FBD5D5"/><circle cx="18.5" cy="12" r="1.1" fill="#FBD5D5"/><circle cx="22" cy="14.5" r="0.9" fill="#FBD5D5"/><circle cx="16" cy="15.5" r="0.9" fill="#FBD5D5"/>
+          <path d="M6.5 17h23c-.7 6.8-5 11-11.5 11S7.2 23.8 6.5 17z" fill="#E5E7EB" stroke="#CBD5E1" stroke-width="1"/>
+        </svg>`,
+      mustard: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="8.5" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <rect x="12" y="7" width="12" height="3.2" rx="1.2" fill="#64748B"/>
+          <rect x="10.5" y="10.2" width="15" height="18" rx="4" fill="#F3BA2F" stroke="#D99B16" stroke-width="1"/>
+          <rect x="12.2" y="15" width="11.6" height="7" rx="1.5" fill="#FFFBEB"/>
+          <line x1="14.5" y1="18.5" x2="21.5" y2="18.5" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`,
+      bread: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="10.5" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M7.5 16.5c0-5.2 4.6-8.5 10.5-8.5s10.5 3.3 10.5 8.5c0 1.6-.6 2.8-1.6 3.5v6.5a2 2 0 0 1-2 2h-13.8a2 2 0 0 1-2-2V20c-1-.7-1.6-1.9-1.6-3.5z" fill="url(#g-bread)"/>
+          <path d="M10 16.8c0-3.8 3.5-6.2 8-6.2s8 2.4 8 6.2c0 1.2-.5 2-1.3 2.5v6.4H11.3v-6.4c-.8-.5-1.3-1.3-1.3-2.5z" fill="#FDE8C8"/>
+          <circle cx="15" cy="17.5" r="0.9" fill="#E2C290"/><circle cx="20.5" cy="19.5" r="1.1" fill="#E2C290"/><circle cx="16.5" cy="22" r="0.8" fill="#E2C290"/>
+        </svg>`,
+      milk: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="7.5" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <rect x="14.2" y="5" width="7.6" height="2.6" rx="1" fill="#60A5FA"/>
+          <path d="M14.8 7.6h6.4l2.3 5.8v13.6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5V13.4l2.3-5.8z" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+          <rect x="13.3" y="14.5" width="9.4" height="14" rx="1.8" fill="#FFFFFF"/>
+          <line x1="15" y1="12" x2="15" y2="25" stroke="#DBEAFE" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>`,
+      flour: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="10.5" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M8.5 17.5c2-5.5 5.8-8 9.5-8s7.5 2.5 9.5 8H8.5z" fill="#FAF7F2" stroke="#E5DEC9" stroke-width="0.9"/>
+          <path d="M7 17.5h22c-.8 6.8-4.8 10.8-11 10.8S7.8 24.3 7 17.5z" fill="url(#g-wood)"/>
+        </svg>`,
+      onion: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9.5" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M18 6c-.8 3.8-8.5 6.8-8.5 14 0 5 3.8 8.5 8.5 8.5s8.5-3.5 8.5-8.5C26.5 12.8 18.8 9.8 18 6z" fill="url(#g-onion)"/>
+          <path d="M18 7.5c-2.6 4.8-3.4 10.2-2.2 20.5M18 7.5c2.6 4.8 3.4 10.2 2.2 20.5" stroke="#FFE0A3" stroke-width="0.9" opacity="0.55" fill="none"/>
+          <path d="M16.5 28.5l-.8 2M18 28.7v2.1M19.5 28.5l.8 2" stroke="#8C5219" stroke-width="0.9" stroke-linecap="round"/>
+        </svg>`,
+      carrot: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <path d="M24.5 11.5c1.5-3.2 3.8-4.8 6-4.5M23.8 10.8c0-3.2 1.2-5.4 3-6.4M25.2 12.2c2.8-.8 5.2 0 6.5 1.4" stroke="#3FA34D" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+          <path d="M21.5 9.8c2.2-1 5 1.8 4 4-2.5 5.4-11.2 13.5-16.2 15.6-1.3.5-2.3-.5-1.8-1.8 2.1-5 10.2-13.7 14-17.8z" fill="url(#g-carrot)"/>
+          <path d="M18.8 13.5l2.2 2.2M15.2 17.5l2.1 2.1M11.8 21.8l1.6 1.6" stroke="#FFB870" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>`,
+      wine: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="31" rx="7.5" ry="1.6" fill="currentColor" opacity="0.08"/>
+          <path d="M12 6.5h12l.8 7.5c.3 4.2-2.8 7.5-6.8 7.5s-7.1-3.3-6.8-7.5L12 6.5z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+          <path d="M11.6 12.8h12.8c-.2 4.3-2.9 7.8-6.4 7.8s-6.2-3.5-6.4-7.8z" fill="url(#g-wine)"/>
+          <line x1="18" y1="21.5" x2="18" y2="29.5" stroke="#94A3B8" stroke-width="1.6"/>
+          <line x1="13.5" y1="29.5" x2="22.5" y2="29.5" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`,
+      broth: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="10.5" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M14 6.5c-.8 1.5.8 2.5 0 4M18.5 5.8c-.8 1.5.8 2.5 0 4M22.5 6.8c-.8 1.5.8 2.5 0 4" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M5.5 16.5h3M27.5 16.5h3" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 14.5h20v9.5a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5v-9.5z" fill="#475569"/>
+          <ellipse cx="18" cy="14.5" rx="10" ry="2.8" fill="#64748B"/>
+          <ellipse cx="18" cy="14.5" rx="8.6" ry="2.1" fill="#EAB308"/>
+        </svg>`,
+      yogurt: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="10" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M9 17c1.5-5 5.2-7.5 9-7.5s7.5 2.5 9 7.5H9z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+          <path d="M14.5 13.5c1.8-1.2 3.8-1.2 5.5 0" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M7.2 17h21.6c-.8 6.8-4.6 11-10.8 11S8 23.8 7.2 17z" fill="#93C5FD" stroke="#60A5FA" stroke-width="0.9"/>
+        </svg>`,
+      vanilla_sweet: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <path d="M9 26c5-4 11-11 16-18" stroke="#4A2C18" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M11 27.5c5.5-3 11.5-8.5 16.5-15" stroke="#6B3F23" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 18c0-2.5 3.5-6 3.5-6s3.5 3.5 3.5 6a3.5 3.5 0 0 1-7 0z" fill="#F59E0B"/>
+        </svg>`,
+      salt_pepper: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <rect x="10" y="12" width="7" height="15" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="11.2" y="9.5" width="4.6" height="2.6" rx="1" fill="#94A3B8"/>
+          <rect x="19" y="10" width="7" height="17" rx="2.5" fill="url(#g-wood)"/>
+          <circle cx="22.5" cy="8.5" r="1.6" fill="#754624"/>
+        </svg>`,
+      herbs: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <path d="M11 27c4-5 8.5-10.5 14-17" stroke="#2D6A4F" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="17" cy="15" rx="4.5" ry="2.6" transform="rotate(-35 17 15)" fill="#40916C"/>
+          <ellipse cx="22" cy="19" rx="4.5" ry="2.6" transform="rotate(20 22 19)" fill="#52B788"/>
+          <ellipse cx="23.5" cy="11.5" rx="4" ry="2.3" transform="rotate(-15 23.5 11.5)" fill="#2D6A4F"/>
+        </svg>`,
+      rice: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="10" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M8.5 17.5c1.6-5.2 5.5-7.8 9.5-7.8s7.9 2.6 9.5 7.8H8.5z" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <ellipse cx="15" cy="14" rx="1.6" ry="0.8" transform="rotate(-20 15 14)" fill="#CBD5E1"/>
+          <ellipse cx="19.5" cy="13.2" rx="1.6" ry="0.8" transform="rotate(15 19.5 13.2)" fill="#CBD5E1"/>
+          <ellipse cx="17.5" cy="15.8" rx="1.6" ry="0.8" fill="#CBD5E1"/>
+          <path d="M7 17.5h22c-.8 6.8-4.8 10.8-11 10.8S7.8 24.3 7 17.5z" fill="#3B82F6"/>
+        </svg>`,
+      tomato: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9.5" ry="2" fill="currentColor" opacity="0.08"/>
+          <circle cx="18" cy="19" r="9.5" fill="url(#g-chili)"/>
+          <path d="M13 15c1-2 2.6-3.2 4.5-3.5" stroke="#FCA5A5" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M18 7.5v3.5m-4-1.5l4 2 4-2m-5.5 3l5.5-1 5.5 1" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      bell_pepper: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <path d="M18 6.5c0 2 1 3.5 1 3.5" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M13.5 10c-3 0-5 2.5-4.5 6.8.5 4.8 2 11.2 5.5 11.2 1.6 0 2.5-.6 3.5-.6s1.9.6 3.5.6c3.5 0 5-6.4 5.5-11.2.5-4.3-1.5-6.8-4.5-6.8-1.8 0-3 .8-4.5.8s-2.7-.8-4.5-.8z" fill="#E53935"/>
+          <path d="M15 12c-1 4-1 9 0 14M21 12c1 4 1 9 0 14" stroke="#B71C1C" stroke-width="0.9" opacity="0.55" fill="none"/>
+        </svg>`,
+      butter: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="28" rx="12" ry="3.2" fill="#E2E8F0" stroke="#CBD5E1"/>
+          <path d="M10 16l9-4 8 3.5v7.5l-9 4-8-3.5V16z" fill="#FDE047" stroke="#EAB308" stroke-width="0.9"/>
+          <path d="M10 16l8 3.5 9-4" stroke="#FEF08A" stroke-width="1.1" fill="none"/>
+        </svg>`,
+      cheese: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30" rx="11" ry="2" fill="currentColor" opacity="0.08"/>
+          <path d="M7 18L22 9c4.5 2 7 5.2 7.5 9H7z" fill="#FDE047"/>
+          <rect x="7" y="18" width="22.5" height="9.5" rx="1.5" fill="#FACC15" stroke="#EAB308" stroke-width="0.9"/>
+          <circle cx="13" cy="22.5" r="1.8" fill="#CA8A04" opacity="0.45"/>
+          <circle cx="20" cy="21" r="1.3" fill="#CA8A04" opacity="0.45"/>
+          <circle cx="24.5" cy="24" r="1.7" fill="#CA8A04" opacity="0.45"/>
+        </svg>`,
+      pasta: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <path d="M7 13c3-1.5 6 1.5 9 0s6 1.5 9 0l4 9c-3 1.5-6-1.5-9 0s-6-1.5-9 0l-4-9z" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+          <path d="M8 17c3-1.5 6 1.5 9 0s6 1.5 9 0l4 8c-3 1.5-6-1.5-9 0s-6-1.5-9 0l-4-8z" fill="#FCD34D" stroke="#D97706" stroke-width="1"/>
+        </svg>`,
+      lemon: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <path d="M9 21c-1.2-.8-1.2-2.2 0-3 2-4.5 7-7.5 12.5-6.2 3.5.8 5.8 3.2 6.5 6.2 1.2.8 1.2 2.2 0 3-2 4.5-7 7.5-12.5 6.2-3.5-.8-5.8-3.2-6.5-6.2z" fill="#FACC15" stroke="#EAB308"/>
+          <ellipse cx="16" cy="15.5" rx="4" ry="1.4" transform="rotate(-18 16 15.5)" fill="#FEF08A" opacity="0.8"/>
+          <ellipse cx="22" cy="9.5" rx="4" ry="2" transform="rotate(-25 22 9.5)" fill="#2E7D32"/>
+        </svg>`,
+      squid: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <path d="M18 6l7 8-2.5 8h-9L11 14l7-8z" fill="#F8CDD4" stroke="#E08A9B" stroke-width="1"/>
+          <path d="M14.5 22c-.5 3-2 5.5-3.5 7M17 22v7.5M19.5 22v7.5M21.5 22c.5 3 2 5.5 3.5 7" stroke="#E08A9B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <circle cx="16" cy="18.5" r="0.9" fill="#1F2937"/><circle cx="20" cy="18.5" r="0.9" fill="#1F2937"/>
+        </svg>`,
+      shellfish: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <path d="M10 25c-2-6 1-14 8-16 7 2 10 10 8 16-3 3-13 3-16 0z" fill="#334155" stroke="#1E293B" stroke-width="1"/>
+          <ellipse cx="18" cy="19" rx="4.2" ry="6" fill="#FB923C"/>
+          <path d="M14 11c-2 4-2.5 9-1.5 14M22 11c2 4 2.5 9 1.5 14" stroke="#64748B" stroke-width="0.9" fill="none"/>
+        </svg>`,
+      pumpkin: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <ellipse cx="18" cy="30.5" rx="9" ry="1.8" fill="currentColor" opacity="0.08"/>
+          <path d="M17.5 5.5l1.5 3" stroke="#5D4037" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15 8.5h6c1.5 0 2.4 1.5 2.4 4.5 0 2.5 2.8 4.5 2.8 8.8 0 4.6-3.6 7.7-8.2 7.7s-8.2-3.1-8.2-7.7c0-4.3 2.8-6.3 2.8-8.8 0-3 .9-4.5 2.4-4.5z" fill="#F59E0B" stroke="#D97706" stroke-width="0.9"/>
+          <path d="M16 10c-.5 6-1.5 12 0 18M20 10c.5 6 1.5 12 0 18" stroke="#FBBF24" stroke-width="1" fill="none"/>
+        </svg>`,
+      saffron: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0">
+          <circle cx="15" cy="21" r="6.2" fill="#8D5524"/>
+          <path d="M13 18c1.5-1 3-1 4.5 0M12.5 21.5c2-.8 3.5-.8 5.2 0" stroke="#D7B18A" stroke-width="1" stroke-linecap="round" fill="none"/>
+          <path d="M22 10c2 4-1 8 2 13M25 11c-1 5 2 8 0 13M27.5 13c-2 4-1 8 1 11" stroke="#DC2626" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg>`
+    };
+
+    const REAL_PHOTOS = {"gambas": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAwAEAAD/4gIYSUNDX1BST0ZJTEUAAQEAAAIIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAAGRyWFlaAAABVAAAABRnWFlaAAABaAAAABRiWFlaAAABfAAAABR3dHB0AAABkAAAABRyVFJDAAABpAAAAChnVFJDAAABpAAAAChiVFJDAAABpAAAAChjcHJ0AAABzAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAEYAAAAcAEQAaQBzAHAAbABhAHkAIABQADMAIABHAGEAbQB1AHQAIAB3AGkAdABoACAAcwBSAEcAQgAgAFQAcgBhAG4AcwBmAGUAcgAAWFlaIAAAAAAAAIPdAAA9vv///7tYWVogAAAAAAAASr8AALE3AAAKuVhZWiAAAAAAAAAoOwAAEQsAAMjLWFlaIAAAAAAAAPbWAAEAAAAA0y1wYXJhAAAAAAAEAAAAAmZmAADypwAADVkAABPQAAAKWwAAAAAAAAAAbWx1YwAAAAAAAAABAAAADGVuVVMAAAAgAAAAHABHAG8AbwBnAGwAZQAgAEkAbgBjAC4AIAAyADAAMQA2//4AEExhdmM2Mi4yOC4xMDEA/9sAQwAIFBQXFBcbGxsbGxsgHiAhISEgICAgISEhJCQkKioqJCQkISEkJCgoKiouLy4rKyorLy8yMjI8PDk5RkZIVlZn/8QAkgAAAgMBAQEBAAAAAAAAAAAABQYEAwIHAQAIAQADAQEBAAAAAAAAAAAAAAADAgEEAAUQAAEDAgQCCAUDAwMFAQEAAAECABEDITESBEFRYXHwIpGBE7GhMtHBFAVCUuHxYoKS0nIjUxUzokPyEQACAgICAQQCAwEBAAAAAAABABECIRIxUUFhAyJxE5GB8cFSsf/AABEIANwA3AMBIgACEQADEQD/2gAMAwEAAhEDEQA/AHB3pLodyQ8zzJenW/XzzaHp0S9OsbX48v1x59fry8S687dcvClBIlRAHNhqmoAFrczj4Jx8TAfNSS1hGOOw3PQ1OvXMx+rbcJ+aue2zD1NSpROS5OKjc9eQsy+m04PaV2iWiYCEGmmQZO7ZqNNRvg3CnpkkXAh1KpGmY2YLB0gs/ThEQbnnu2GzTc4T/DmjUKUIwdrYBhqSzqtMDtC3L5MCakYXcqTN3FWibhiOeEg9XSa6sCbPnX5D8V5hNWjY4qTseY5t7CCf5ZqiEpsq7eliCywBD+faGjXM5R/l8m7JTlFz3Wb3rdCpQK6MBXA4H+XzgUVn/wBlQ9At/L1Wy2kAYSaCL7uTg4YypsHewO1sl/ZnQ8tWJtFdKsfYg/I+zICpTjGOm3q0FNEJ4gMsNPVSJSr3I9LM4MvjQuQIOBB8XZd86V51P4knp7J+jg/dlOIV/p+RDZWHqt35d8r++6e5X+54+9B//k/UuvQ9VmMSA4/nU/3Dwv6PmH3PBKvBKQ5Gesv9J/yJ9HXoXxWoQn+SE+t/Zi1azhbo/wByv9rSctYmD2ehykUDMkklpK+qaNZSsMeO/wDqN+6HGVp6lS/txbNQQFDAA7sx2E8+h3DYURFGMA2agPJMmOhyl3ukQ4iRxeQmHWAtIr5hKRbm8KUpYgliEmMGyIpFQmYfAmzCBVWSnKX4ATg3I0EEQbsOpGQw1NYWFpb6VML+I3ZxKAnBrYOW7IjUpI4lnqQEFgS5q047Q8WIJA3ZFVVR5MMtG48WK3omr6stOpULbe7A6nTeb20k8SB+pyIJwZaknL8WHJoCV4A4eZKrUqOMJ9XSit53w3D6FrfxNHVdtHZXx2V0/N8+WpGjBQBBG28vdCMWn0ASBWEC7CK1SAcWu1Kq6pubcHFgMw9vtAfd6euQBzd6VqNph1lOWzsCScH5UuqHBokuMaM4tuoIC7KN/VsSaSU7M4BKEkB5AdKQbpfn2qdw+tVKIWOezWSgJxs+Ih4GUdQooNsoB9WbGmTwY3MAbOeKql2J7mwuw1aatGnG08mCPRDZYHB1qp58BdiJlIBCAAVizCBmdYpnezI0wEGceloFy3ppE4B+VNNF++GxpUFCQ/SQMXq1EObYyqgEYMjTq5ccHBqkJPZuPRiCoqeedU8SvhqpG89DGVKme0NaQvL0MwO1g32JU1hFrCpu6sG0DTlYvb1cA08hghiNSkFg/U0mpszKaAGN2HBymzOIqhQvYs9YQWlh1KIF09zGyzCqw2u12qCb942a2jwvWfKQRqAjmPRrWu0iNZ2wAlcWUN+RdzloJmGguQuah4JVprorKVjKR1s4mZ/o7UfjkatEVLH9KhiOvB/nzU6StpqqqakqMYEAkEcQ/YraR0+WRD+jF6dOW2I4sXg2A1EpxPgwdZU3SOn5vzLAPoVlxMXFmfTqUlPEhpUk4l2pMGWIWhIaytCqyjhZi1pz3xPq5KAV4Asmmgdy2zZTFVPdyUq2bHVohPaA6fmxssesJNpTFKmlQk3LLAANYTUyGdt3Br/lqNIQj/qHuSOk/J6qkOcgkrBVp/qHi1xdanT+JQHLd831H5etVtmgcEWHfiWnqrrPJjOeHQBHL2T/AMkmn8MnrzY9f5S/wj/Jb5FnJxL8lokx09MP5RXBHufq4f8A5A/29x+bQcz+zOQvh6On8jxCT3hslH8uhNii39qh9YfFsz1mfDDCAX9IU/ymmXioo/5Aj3Ehl1VKVRMhSVcCDPo/y8FkYFkqeoKD9QSk+zLsUP4x4Je1KWQYwcaTMtLpfkFEAKIX/wArK78G0UayKxgGDwOP8vIliE8k5nNShSsB8nGQMpnFsiFhQeiolzWMIFeny3x6NnVDaDDXakJJy3+ja1QFQZZVOpFjg5Klom5DUisl5zENReFzR0HaBNgJdGmCZhRbgAlIsIbCsqm0KeugpN8AesPaUANvKc4gtZWMhguGsLC0sulVyHk2GWimpwek1CbE2fC0MNZWpVZA5tR1FVNMZsBw38H9WqpopzHwHEvk+q1SlqN5PsBwDhOy9awzdTrSqRMD9vzaauopWLpJdLYCF5dy8vx/S2Y2P1+oQqoYF3POmWBJgcmIkDkrDLBemW0+nUqSUE8HKqIXTt5dj4hhNxMcrwUA9M2jShZ+KJ2273NOkSAYJtu0PuVXAKsPUu9aCjhHSHDlnGVWYCyCKpTzDFDpcgNV3pGm/IEQFyocf1D5hvCdQLKQZBfBQYwbPptQUm3injzHN8qagvXTUK93lh6S88KRcHrdtSKSVCSfAOibOc/FAqpnED+HVlLdwkARDGKogm1mXRHupY9Gz09QnLxIaQVzu/kLhrMLayuiqyjyY1Xa+joQZwuy6KClY9l9kswFYmH4cJwA3bJVoJT2h4/Np2qqAJKZ2np4D6+DTWEoMqdq9QVGT0AcA00lyqisyiXAZVi4LsRTqVPhSS/UpzGG1pWaKYCQSQ0taGQg0aSqVjOkhO+/ozn2tIWyzO8ls1OpmAlJ6/Jq2rWpKgpJIEkRHu8G9rY4KXUBYNJTTSSsQkEk436A6qh7WBjcQ19NdKrKnnfH+jYfNplNj0Q8NxYHMl20ISZtCpi2DhA+esRu4BqFacoMza+zAU65oVBY24cOLHX2yZ7HhJa4H8r9VSB2bdebVaikwQm8YxeGVXVRqE9lQL3paQFOOzfFoPiJMzPC8g8QrByrRcOfp/tMpKoEW7TNrpAcmrikF1CDEHg9tbC4OSBzy5rVNeiuOnVRqKITkMD9oOzHarSgjzKaSBEnCD0Xe6VFGnBWFjObAKvPcHJ1FcDTKkZFEXTzcEgjWSD2j8ZwVDBdwJBkOAMHeC/VRr5pNTkVmGBstPPiH1SnUi4wL/PVNeU8t30vSVyRkJwuOYd4RWEvU/NTGMscqqqbBg0mGQzTuybkubWHmkkGGVpJnFklozJ5jBxqVvFuRDAZT+nWEWtdsktMzBLnJ1JiB37vhaFTWVjJAxgPhuvqArqEYSQOgWfRaiiQSTg+Q6g9lPO7hMpqiJVwudSo5hJlwSW3FcIiGCxgJAEIoCmQUiThAZ6miokyoRwwe9NREKrKk/tEEnpgNoTmXcBIAwtfxBfm3v8A26BVX6lbIk2WJ8PBpSq6qyoA6A+nVMhnMUgG3C5aNXopoVUrSMTFuQd9q1esmY6VsCwRSUZzCO7wl1GipOJxbomVCFEHjbZx6nlIntA7R0N/ymYhunauU1Kpg7jgXHNQVTATMkQJu2nTaQ1kFZsCbOqhpUUNUTiY7M8S7vSbf9AM1OOkQNEc0ns22dp06qRkEn/Ij6t8zCchCQo4Df07mMQrzFlNRIBG8+7zfluef0l1r4Uk1qpVlKz0YMlSUhJyycJKgZjmdmQ1VJAWnCfVxsqVWIHhF3pkWAxH0qMHmft0KtWDCkclHr6Pagmsg3zqi3TyeFUojKDCTMHDuc3T0FVFFQOWIji1MY8Q2OfKq5SmxsQ6t2Y1RPmkHbfiwz3AzlE3BtmmqRkV+1WU9B6lqYZejgocgfdu17ClKi5kOxIzUkLG6Ek9zolyIcsyixUT0uJUCicwtxh6SJHX6OckE2F+vJmJlGBCKl+4OeqiUm9nkJAeeE8t6UqqpsMQ+S6n4U8hB931tC/LV69cXzXV0+1UTwUY6DcMwYPKilzE6m2VVnEUGPUmTHF2AeWcPQtLrUpT5ZBJvEX73LGoub5cZPHhtsw+nQignio4l0lQuT7vx7VraxgF3AkBK1NTTKYJSqO9g0E6mpgSlImH99suqMwTY4Q23R0hQT2k5rSDbH0b/ClcHP8A4iJtY+iYp0wE3QBsCWFr0UQYEnla/i28qBpSonwlqqk1E4rTl9/F+bWZ5dZOEzpsiaSM0kAQbYFi9WMqhUTiPFhCvKQPMUkcHKWsREZm4p8gR5VnH00/cmp2LA2lRi7mpMKkkqn9PyYCmkZptHMBm0ZULSR1tzemwqEVSTDHr0CqoCtUSLWwYrUUVUqiM3wjCOPNseqWFCkE3KZKvlIdNQlaONjBZweOlSOQwVVFIEqBiOvNktCvNTWq4ucWuKSpKZIJnEzx5Nl0oApwJAvIamNfBy3g9KhqArzMxntezhBu2vCDTzC0EQ0sPbUzUI24MxRHxHkPVigzdKchH7iPb+rK17FQrBFCkMTkT6OMoFRkGOQcZAgAbABypLpMuThzSpAgEmevXZsSEgCwhqtBUGNj12DbZCRch6xDnMtFROcejWFT44dYZxVYRa/Xva/VJXc9fdgtCWstClAb9zWa/aUDxt47MipwimQQWJM8/qJyqLHkexlt1dOc8D6nj4+rWSG6z6a8D4S8pUmqMqiRxcaGQ0iU+ZJvG31Y4ABL2V8paulTSAABAiSyP3dOonYzwYA0aSrxJ67P2lQC7ZFiOE+8vxyAfJ/x1D6fvufIVCO1PEmzlCtUrLuITuWMqaQIVnBMDaXNo1kGw4YNiAa4y8MHp0vSyc0y5VNIsFd3FyvMCU4e7WlIrKXMgXng89ZPJdUR4bNTpu1KOzvAIj+HTT06lC9UWxA28W0hAI/u6cOhjUpQgnDGcd+kbMuxiP0UZqJlCVaNZIhBSbTjB8HFoqUpBtEYgtiTW80GItYksaLLIwnFlFjHyCGM4ZyNOqukkEjls6FINHE8rWbjQhCTtLRPyFXOtKEnC5c9ubR09byrSsylEqUVXMS9h+O0B+qi4bgG1adEqA/bdhaaN99g+m0tKdOkZh2jc9PDwfPEwyaYM3sOLZhSR082FDsFRSbA+rcQHIZKuCpGDnU6k2JlxftdR/2l9z0NNXT/APmvucz6rY9ElMOHPX+jnU6NQ/EFJ8CyopoRt3sgrKhKmqpqxix683kIG7c1QoQ1yogoPo4RDwMoOrRzi1iMD9Gj1EGSCIIxD6jYYliK9JFYWsRu0lMHl5S4oUaapAls1SiUGFCOB2LDrRxdWZ6PyIRjTPgW009YtQlKcd5fOTTcqnVqUbC44FgNKxhaT5XisqtUTAyplpFWmujBzd2LJfdBUSlQjgbeMMLVqKWsqEwx0rYFYlKJ1WBOIZNOrQdwOliNMhBTfFtSdIg9okR7sNxSeCkqbNY1OdQSnE7v40DUBmpczy9GQ8ujTS0xWqIMIEgbvNWpJ+PjtKbCMrNRQKQULWa5WWo1ZTaPV0ectXAdGLw9wrHKCZSh1NVQiY5jFjodbsEsoEPO4hyUp3OD0lN73PBtNHTxClDoGw6dmVSYWH8fpYIqVBf9I4czz4PoZSFiGt0qoywTBG/H2cj7j9r04AcJkljrHlm7GKXfBkD28WOKSHkKcLbKP2q/1H5vfZ4L/wBR+bnpppAvcuVZ7a7R8o/hwmEIIvdY4XfxPBamYgcHWQngysQYK1T8P+QDpWlWXtIEcUqI+rYMiTs/TSTDVZ5+ulTP/cR0gKH0Y00FfpWlXjB9/m+i5CMIhwFUkH4kDwsWGAl2Kj5YGWogxzFu9iF/j1kTTw/ar6H5vo508Xp1FJ5G4YwmoixSDzS4KrbF4+ukpBhSSg8w4hS+vHKu1j/aofNg6ujoY9qkeVx3H5uGqUXebZXRlLcF6VY+FSVjiRHXvY80VDFB8GFOgcrlBVQYLLl5BwUH7lH9zWFmArMr4lEujKzwpE7LPgXPTo6qsKa/GzsM/SrhLkBJ4Nt+yWDBgHrwlyRpB+pRPRb5uskKcEf0GLY6OiqrxHljn8Xd82y0smnwQkc9+83d6tRwB6WUAITY+Gr7WnRTKcdycT15ON5vB6NTNjfr3OEtQx73CoPVtzKxZFFSWMppXVIAhIO6nJVSyBRSrORww9vm2FSqbBYEKkx19mdFIkPn1CqFoVHZUm8/1ZYaxaBlUhSyN+yn2I92TRFs9JzRi9y/MX8yonTqL28SJxdeZAdaiw9fVIpWuonYfUsL91VVslPu8p9yoMJxSxErAVRiYdfmAbjvaPUWn4lKKuZNnCTqaebCekMP5fR0D2iXoJ1FEfEpLFrq0SrsrAUxCqyFgCBHC0MWsJVBwh3Y9BXT7WRQzWWkdIdfkKvkUD/aphEV6lKx7aG3UqlOsJGLKLSiIhVVUgDBBpHvSXCXTUkdpNtlC4L6EUmIPaDgmlH/AK7T+k/C7ALAYeeeUS7EJCFNuVQG3/TVwPwnoYNaSFQoQef0ODSISTKRTcSyqC15BCMTZkfMj4e89fqyypDMqpChOHXBrKlxgyRzG5v15MdUST0sJylGEQoy8pXFp69zsLjeWpW0DmHA0smVKMJgl25IxIJ54B3oECAI+vSXWbbdeQesByFrVJ3gdet+5kkFGFKmdsyvqejw5OCBynou5aFL+AdlPK3vj3MiiJqjyV50iQrEerkigmsM6ai4OxxHJ6qAfAk5+JOA8XtFMJESWpsAsKkvXg9OMgyl+KU0l5jaheWmYNzYNSHmKMbMnUOeoZwFmKq1hS5WfjX2vfBgDD6lBFYiZfCgx2uo2YapXgwkYYng4dXWFQxxa0aibbwz6f2nA7/TMldY7ADr3uGuUqgXHF0GqXX5iuLJo6xaPpmqrFBc81VeRmJuVWYgLnFk0K2ISY2IDsKY6c09QtMbhutFSfjTadvq18wsXiODladWWUdzDxlFcCw4h6FTrTi5hE8mtU5Tfi2VBzB+iHxCxFlUQq4cVSApP708Nx0M0RZiynKZDrFQq0FIGZJK0/8A0np4uimtvuULumyvY9LXqumBJKRlVunY8wwmvSYW7aOvWXsIUrAdevJ3UAnAi44/KPVsIfANJVepp8ozY8eXo4Edf6N1Ia7VpZb7ene6RDwKCNrTz68S92PxE9G5+jsKuHX0cHKe90WVNW4q2FhwDtCCr4sOA6/V2oAjn18XK69cXDZ4VR2XLZ7ZcUlVBw5mevs4/l5bHHx+TFCaVoC8rgqqniwKFqJguwmSGSZRQ6WtakLy2ViHzRdW5nHni+iKJBl8/wBWkCrPESelirgkPpUKFUsqdYBe369CZsD+dkvLiR+GLmBRmXDd4cSJ9B54sklJJECXAoJEN+0dNLDygudQ7QFQAcWTHYDmFIDF1DD0vicpFK5emBQskhlM5l9LIbSNw9gpXZVjxdculY3ceaqlLMdgrZWyuRe0KtCjBGM9QytNIUILAagTTK/1IIAPEE4F96vejIVWSObGLqFeNhw6guoXDrOEsGxKeGIpGXocZlfiS4AGYwxrtCZmzZ6dNMAzPp9GATe2HXmyVMkLy7FmqiKel5IQq5APc45cIky9Tnf/2Q==", "paella": "data:image/jpeg;base64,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", "risotto": "data:image/jpeg;base64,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"};
+
+    function getIngredientSvg(item) {
+      if (item.icon && INGREDIENT_SVGS[item.icon]) return INGREDIENT_SVGS[item.icon];
+      const n = (item.name + " " + (item.shopName || "")).toLowerCase();
+      if (/gamba|camar|langost/.test(n)) return INGREDIENT_SVGS.shrimp;
+      if (/ajo/.test(n)) return INGREDIENT_SVGS.garlic;
+      if (/aceite|oliva/.test(n)) return INGREDIENT_SVGS.olive_oil;
+      if (/ají|chile|cayena|picante/.test(n)) return INGREDIENT_SVGS.chili;
+      if (/pimentón|especia|condimento|baharat|nuez/.test(n)) return INGREDIENT_SVGS.paprika;
+      if (/carne|pollo|cerdo|bife/.test(n)) return INGREDIENT_SVGS.meat;
+      if (/mostaza/.test(n)) return INGREDIENT_SVGS.mustard;
+      if (/pan|miga|masa/.test(n)) return INGREDIENT_SVGS.bread;
+      if (/leche|crema/.test(n)) return INGREDIENT_SVGS.milk;
+      if (/harina|almidón/.test(n)) return INGREDIENT_SVGS.flour;
+      if (/cebolla|puerro|echalote/.test(n)) return INGREDIENT_SVGS.onion;
+      if (/zanahoria|zapallo|calabaza/.test(n)) return INGREDIENT_SVGS.carrot;
+      if (/vino/.test(n)) return INGREDIENT_SVGS.wine;
+      if (/caldo|fondo|agua/.test(n)) return INGREDIENT_SVGS.broth;
+      if (/yogur|queso/.test(n)) return INGREDIENT_SVGS.yogurt;
+      if (/vainilla|miel|azúcar|endulz/.test(n)) return INGREDIENT_SVGS.vanilla_sweet;
+      if (/sal|pimienta/.test(n)) return INGREDIENT_SVGS.salt_pepper;
+      return INGREDIENT_SVGS.herbs;
+    }
+
+    // Dish Hero Illustrations (Osta rounded square visual!)
+    function renderHeroVisual(r) {
+      if (r && r.photoKey && REAL_PHOTOS[r.photoKey]) {
+        return `<img src="${REAL_PHOTOS[r.photoKey]}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover" />`;
+      }
+      const kind = r ? r.heroArt : "yogur";
+      if (kind === "lasana") {
+        return `
+          <svg viewBox="0 0 320 280" class="w-full h-full object-cover">
+            <rect width="320" height="280" fill="#F4EBE1"/>
+            <rect x="46" y="72" width="228" height="148" rx="22" fill="#991B1B" stroke="#7F1D1D" stroke-width="6"/>
+            <rect x="64" y="88" width="192" height="116" rx="14" fill="#F59E0B"/>
+            <rect x="74" y="96" width="172" height="100" rx="10" fill="#FDE047"/>
+            <circle cx="112" cy="126" r="16" fill="#D97706" opacity="0.55"/>
+            <circle cx="178" cy="134" r="22" fill="#B45309" opacity="0.5"/>
+            <circle cx="145" cy="166" r="18" fill="#D97706" opacity="0.55"/>
+            <circle cx="212" cy="164" r="14" fill="#92400E" opacity="0.45"/>
+            <circle cx="156" cy="138" r="4" fill="#2E7D32"/><circle cx="164" cy="144" r="3.5" fill="#388E3C"/>
+          </svg>`;
+      }
+      if (kind === "gambas") {
+        return `
+          <svg viewBox="0 0 320 280" class="w-full h-full object-cover">
+            <rect width="320" height="280" fill="#F3E5D5"/>
+            <g opacity="0.35" fill="#D4B08C">
+              <rect x="0" y="0" width="40" height="40"/><rect x="80" y="0" width="40" height="40"/><rect x="160" y="0" width="40" height="40"/><rect x="240" y="0" width="40" height="40"/>
+              <rect x="40" y="40" width="40" height="40"/><rect x="120" y="40" width="40" height="40"/><rect x="200" y="40" width="40" height="40"/><rect x="280" y="40" width="40" height="40"/>
+              <rect x="0" y="80" width="40" height="40"/><rect x="80" y="80" width="40" height="40"/><rect x="160" y="80" width="40" height="40"/><rect x="240" y="80" width="40" height="40"/>
+              <rect x="40" y="120" width="40" height="40"/><rect x="120" y="120" width="40" height="40"/><rect x="200" y="120" width="40" height="40"/><rect x="280" y="120" width="40" height="40"/>
+              <rect x="0" y="160" width="40" height="40"/><rect x="80" y="160" width="40" height="40"/><rect x="160" y="160" width="40" height="40"/><rect x="240" y="160" width="40" height="40"/>
+              <rect x="40" y="200" width="40" height="40"/><rect x="120" y="200" width="40" height="40"/><rect x="200" y="200" width="40" height="40"/><rect x="280" y="200" width="40" height="40"/>
+              <rect x="0" y="240" width="40" height="40"/><rect x="80" y="240" width="40" height="40"/><rect x="160" y="240" width="40" height="40"/><rect x="240" y="240" width="40" height="40"/>
+            </g>
+            <!-- Terracotta Cazuela -->
+            <circle cx="164" cy="146" r="108" fill="#522617" opacity="0.22"/>
+            <circle cx="160" cy="140" r="105" fill="#8D4024" stroke="#6E2E17" stroke-width="8"/>
+            <circle cx="160" cy="140" r="90" fill="#B86B1B"/>
+            <circle cx="160" cy="140" r="85" fill="#C98224" opacity="0.85"/>
+            <!-- Garlic slices & sizzling bubbles -->
+            <ellipse cx="122" cy="108" rx="9" ry="5" transform="rotate(-20 122 108)" fill="#FFF5DA"/>
+            <ellipse cx="195" cy="122" rx="8" ry="5" transform="rotate(28 195 122)" fill="#FFF5DA"/>
+            <ellipse cx="152" cy="175" rx="9" ry="5" transform="rotate(10 152 175)" fill="#FFF5DA"/>
+            <ellipse cx="126" cy="164" rx="7" ry="4.5" fill="#FFF5DA"/>
+            <!-- Plump sizzling gambas -->
+            <g transform="translate(105,72) scale(1.6)"><path d="M24 9c-6.5-1.5-13 2.5-13.5 9.2-.4 5.5 3.8 9.8 9.5 9.8 3.5 0 6-1.8 6-3.8 0-1.6-1.4-2.6-3.2-2.4-1.8.2-3.8-.8-3.8-3 0-2.4 2.2-4 5.2-3.6 2.2.3 4.3-.9 4.3-3 0-1.8-1.9-2.8-4.5-3.2z" fill="url(#g-shrimp)"/></g>
+            <g transform="translate(152,85) scale(1.55) rotate(35 18 18)"><path d="M24 9c-6.5-1.5-13 2.5-13.5 9.2-.4 5.5 3.8 9.8 9.5 9.8 3.5 0 6-1.8 6-3.8 0-1.6-1.4-2.6-3.2-2.4-1.8.2-3.8-.8-3.8-3 0-2.4 2.2-4 5.2-3.6 2.2.3 4.3-.9 4.3-3 0-1.8-1.9-2.8-4.5-3.2z" fill="url(#g-shrimp)"/></g>
+            <g transform="translate(95,126) scale(1.55) rotate(-40 18 18)"><path d="M24 9c-6.5-1.5-13 2.5-13.5 9.2-.4 5.5 3.8 9.8 9.5 9.8 3.5 0 6-1.8 6-3.8 0-1.6-1.4-2.6-3.2-2.4-1.8.2-3.8-.8-3.8-3 0-2.4 2.2-4 5.2-3.6 2.2.3 4.3-.9 4.3-3 0-1.8-1.9-2.8-4.5-3.2z" fill="url(#g-shrimp)"/></g>
+            <g transform="translate(148,132) scale(1.6) rotate(110 18 18)"><path d="M24 9c-6.5-1.5-13 2.5-13.5 9.2-.4 5.5 3.8 9.8 9.5 9.8 3.5 0 6-1.8 6-3.8 0-1.6-1.4-2.6-3.2-2.4-1.8.2-3.8-.8-3.8-3 0-2.4 2.2-4 5.2-3.6 2.2.3 4.3-.9 4.3-3 0-1.8-1.9-2.8-4.5-3.2z" fill="url(#g-shrimp)"/></g>
+            <g transform="translate(132,106) scale(1.5) rotate(210 18 18)"><path d="M24 9c-6.5-1.5-13 2.5-13.5 9.2-.4 5.5 3.8 9.8 9.5 9.8 3.5 0 6-1.8 6-3.8 0-1.6-1.4-2.6-3.2-2.4-1.8.2-3.8-.8-3.8-3 0-2.4 2.2-4 5.2-3.6 2.2.3 4.3-.9 4.3-3 0-1.8-1.9-2.8-4.5-3.2z" fill="url(#g-shrimp)"/></g>
+            <!-- Parsley & paprika flecks -->
+            <circle cx="145" cy="118" r="2.2" fill="#2E7D32"/><circle cx="175" cy="148" r="2.4" fill="#2E7D32"/><circle cx="130" cy="148" r="2" fill="#2E7D32"/><circle cx="164" cy="110" r="1.8" fill="#B71C1C"/><circle cx="186" cy="165" r="2" fill="#2E7D32"/>
+          </svg>`;
+      }
+      if (kind === "albondigas") {
+        return `
+          <svg viewBox="0 0 320 280" class="w-full h-full object-cover">
+            <rect width="320" height="280" fill="#EFEAE4"/>
+            <circle cx="164" cy="146" r="106" fill="#1F1A18" opacity="0.18"/>
+            <circle cx="160" cy="140" r="102" fill="#2B2D30" stroke="#1E2022" stroke-width="8"/>
+            <circle cx="160" cy="140" r="88" fill="#6E2C1B"/>
+            <circle cx="130" cy="112" r="22" fill="#8C3D27"/><circle cx="124" cy="106" r="6" fill="#B35D43" opacity="0.5"/>
+            <circle cx="182" cy="112" r="22" fill="#823722"/><circle cx="176" cy="106" r="6" fill="#B35D43" opacity="0.5"/>
+            <circle cx="115" cy="158" r="22" fill="#873924"/><circle cx="109" cy="152" r="6" fill="#B35D43" opacity="0.5"/>
+            <circle cx="162" cy="150" r="23" fill="#91422B"/><circle cx="156" cy="143" r="6" fill="#BA644A" opacity="0.55"/>
+            <circle cx="204" cy="156" r="21" fill="#7D3420"/><circle cx="198" cy="150" r="5" fill="#B35D43" opacity="0.5"/>
+            <circle cx="155" cy="194" r="21" fill="#873A25"/>
+            <circle cx="148" cy="134" r="2.6" fill="#4CAF50"/><circle cx="176" cy="168" r="2.4" fill="#4CAF50"/><circle cx="136" cy="172" r="2.2" fill="#4CAF50"/>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 320 280" class="w-full h-full object-cover">
+          <rect width="320" height="280" fill="#EEF4F8"/>
+          <circle cx="160" cy="145" r="92" fill="#FFFFFF" stroke="#DCE6F0" stroke-width="6"/>
+          <circle cx="160" cy="145" r="76" fill="#FAFBFD"/>
+          <path d="M125 142c15-18 52-18 68 0-12 18-48 22-68 0z" fill="#F1F5F9"/>
+          <circle cx="148" cy="128" r="7" fill="#D97706"/><circle cx="166" cy="124" r="6" fill="#B45309"/><circle cx="176" cy="136" r="5.5" fill="#F59E0B"/>
+          <ellipse cx="155" cy="156" rx="14" ry="5" fill="#E2E8F0"/>
+        </svg>`;
+    }
+
+    // State
+    const state = {
+      view: "recipe", // "browse" | "recipe" | "shopping"
+      selectedCategory: "all",
+      freezerOnly: false,
+      search: "",
+      activeRecipeId: "gambas-al-ajillo",
+      cookMode: "full", // "full" | "step"
+      currentStepByRecipe: {},
+      servingsByRecipe: {},
+      checkedIngredients: {},
+      showStepIngredients: false,
+      timers: [],
+      shoppingPlan: { "gambas-al-ajillo": 2, "albondigas-salsa-espanola": 6 },
+      checkedShopping: {},
+      customNotes: JSON.parse(localStorage.getItem("recetario_osta_notes_v1") || "{}"),
+      draftNote: "",
+      toast: null,
+      wakeLockActive: false
+    };
+
+    let wakeLockSentinel = null;
+    let timerSeq = 1;
+
+    DATA.recipes.forEach(r => {
+      state.servingsByRecipe[r.id] = r.baseServings;
+      state.currentStepByRecipe[r.id] = 0;
+    });
+
+    function showToast(msg) {
+      state.toast = msg;
+      render();
+      setTimeout(() => {
+        if (state.toast === msg) { state.toast = null; render(); }
+      }, 2500);
+    }
+
+    function playChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          const start = ctx.currentTime + idx * 0.14;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.46);
+        });
+      } catch (_) {}
+    }
+
+    async function toggleWakeLock() {
+      if (!("wakeLock" in navigator)) {
+        showToast("Wake Lock no está disponible en este navegador.");
+        return;
+      }
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+          state.wakeLockActive = false;
+          showToast("Pantalla activa desactivada");
+        } else {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          state.wakeLockActive = true;
+          wakeLockSentinel.addEventListener("release", () => {
+            state.wakeLockActive = false;
+            wakeLockSentinel = null;
+            render();
+          });
+          showToast("Pantalla activa: no se apagará mientras cocinás");
+        }
+      } catch (_) {
+        showToast("No se pudo activar Pantalla Activa aquí.");
+      }
+      render();
+    }
+
+    function formatScaledQtyOnly(amount, unit, factor) {
+      if (amount === null || amount === undefined) return "";
+      const val = amount * factor;
+      if (unit === "g" && val >= 1000) {
+        return `${Math.round((val / 1000) * 100) / 100} kg`;
+      }
+      if (unit === "ml" && val >= 1000) {
+        return `${Math.round((val / 1000) * 100) / 100} L`;
+      }
+      if (unit === "g" || unit === "ml") {
+        const rounded = val >= 100 ? Math.round(val / 5) * 5 : Math.round(val);
+        return `${Math.max(1, rounded)} ${unit}`;
+      }
+      const clean = Math.round(val * 4) / 4;
+      const intPart = Math.floor(clean);
+      const frac = clean - intPart;
+      const fracMap = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+      let numStr = String(clean);
+      if (fracMap[frac]) numStr = intPart > 0 ? `${intPart} ${fracMap[frac]}` : fracMap[frac];
+      return unit ? `${numStr} ${unit}` : numStr;
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      const mm = String(m).padStart(2, "0");
+      const ss = String(rem).padStart(2, "0");
+      return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+    }
+
+    function formatDurationShort(sec) {
+      if (sec >= 3600) return `${Math.round((sec / 3600) * 10) / 10} h`;
+      if (sec % 60 !== 0) return `${Math.floor(sec / 60)}m ${sec % 60}s`;
+      return `${Math.round(sec / 60)} min`;
+    }
+
+    setInterval(() => {
+      let changed = false;
+      state.timers.forEach(t => {
+        if (t.running && t.remainingSec > 0) {
+          t.remainingSec -= 1;
+          changed = true;
+          if (t.remainingSec === 0) {
+            t.running = false;
+            t.done = true;
+            playChime();
+          }
+        }
+      });
+      if (changed) {
+        if (state.timers.some(t => t.done && t.remainingSec === 0)) render();
+        else {
+          state.timers.forEach(t => {
+            const el = document.getElementById(`t-clock-${t.id}`);
+            if (el) el.textContent = formatClock(t.remainingSec);
+          });
+        }
+      }
+    }, 1000);
+
+    function startTimer(label, seconds, recipeTitle) {
+      const ex = state.timers.find(t => t.label === label && t.recipeTitle === recipeTitle);
+      if (ex) {
+        ex.running = true;
+        ex.done = false;
+        if (ex.remainingSec === 0) ex.remainingSec = ex.totalSec;
+        showToast(`Timer en marcha: ${label}`);
+        return;
+      }
+      state.timers.push({
+        id: timerSeq++,
+        label,
+        recipeTitle,
+        totalSec: seconds,
+        remainingSec: seconds,
+        running: true,
+        done: false
+      });
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("keydown", e => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (state.view === "recipe" && state.cookMode === "step") {
+        const r = DATA.recipes.find(x => x.id === state.activeRecipeId);
+        if (!r) return;
+        const idx = state.currentStepByRecipe[r.id] || 0;
+        if (e.key === "ArrowRight" && idx < r.steps.length - 1) {
+          state.currentStepByRecipe[r.id] = idx + 1;
+          render();
+        } else if (e.key === "ArrowLeft" && idx > 0) {
+          state.currentStepByRecipe[r.id] = idx - 1;
+          render();
+        }
+      }
+    });
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else fallbackCopy(text, okMsg);
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(okMsg); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function buildShoppingItems() {
+      const grouped = {};
+      Object.entries(state.shoppingPlan).forEach(([recipeId, servings]) => {
+        if (!servings || servings <= 0) return;
+        const recipe = DATA.recipes.find(r => r.id === recipeId);
+        if (!recipe) return;
+        const factor = servings / recipe.baseServings;
+        recipe.ingredientGroups.forEach(g => {
+          g.items.forEach(item => {
+            const cat = item.shopCategory || "Otros";
+            if (!grouped[cat]) grouped[cat] = [];
+            const displayName = item.shopName || item.name;
+            const key = `${displayName}__${item.unit || ""}`;
+            const existing = grouped[cat].find(x => x.key === key);
+            if (existing && item.amount !== null && existing.amount !== null) {
+              existing.amount += item.amount * factor;
+            } else if (!existing) {
+              grouped[cat].push({
+                key,
+                icon: item.icon,
+                name: displayName,
+                amount: item.amount !== null ? item.amount * factor : null,
+                unit: item.unit
+              });
+            }
+          });
+        });
+      });
+      return grouped;
+    }
+
+    // Osta Left Sidebar Rail (desktop) + Compact Top Rail (mobile)
+    function renderOstaSidebar() {
+      const shopCount = Object.values(state.shoppingPlan).filter(v => v > 0).length;
+      const items = [
+        {
+          id: "browse",
+          label: "Recetas",
+          active: state.view === "browse",
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>`
+        },
+        {
+          id: "recipe",
+          label: "Cocinar",
+          active: state.view === "recipe" && state.cookMode === "full",
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5c4.5 0 8 2.9 8 6.5H4c0-3.6 3.5-6.5 8-6.5zm0 0V4m-9 12h18M6 16l1.2 3.5h9.6L18 16"/></svg>`
+        },
+        {
+          id: "mesada",
+          label: "Mesada",
+          active: state.view === "recipe" && state.cookMode === "step",
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M8 9h8M8 13h5"/></svg>`
+        },
+        {
+          id: "shopping",
+          label: shopCount ? `Compras (${shopCount})` : "Compras",
+          active: state.view === "shopping",
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1.1L21 7H6.2"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>`
+        }
+      ];
+
+      return `
+        <!-- Desktop Osta Left Rail -->
+        <aside class="hidden sm:flex flex-col items-center w-20 shrink-0 py-5 px-2 border-r border-[var(--card-border)] bg-[var(--card)] select-none gap-5">
+          <!-- Osta glowing ceramic plate badge -->
+          <button data-action="rail" data-target="browse" title="Mi Recetario" class="w-12 h-12 rounded-full bg-[var(--background)] shadow-md border border-[var(--card-border)] flex items-center justify-center">
+            <svg viewBox="0 0 40 40" class="w-9 h-9">
+              <circle cx="20" cy="20" r="16" fill="none" stroke="url(#osta-ring)" stroke-width="3.6"/>
+              <circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4"/>
+            </svg>
+          </button>
+
+          <div class="w-8 border-b border-[var(--card-border)]"></div>
+
+          <nav class="flex flex-col items-center gap-4 w-full">
+            ${items.map(it => `
+              <button data-action="rail" data-target="${it.id}" class="flex flex-col items-center gap-1 w-full py-1.5 rounded-2xl transition ${it.active ? "text-[var(--foreground)] font-bold bg-[var(--secondary)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
+                ${it.icon}
+                <span class="text-xs leading-tight">${escapeHtml(it.label)}</span>
+              </button>
+            `).join("")}
+          </nav>
+
+          <div class="mt-auto flex flex-col items-center gap-3">
+            <button data-action="wake-lock" title="Mantener pantalla encendida" class="flex flex-col items-center gap-1 px-2 py-1.5 rounded-2xl text-xs ${state.wakeLockActive ? "text-[var(--primary)] font-bold bg-[var(--secondary)]" : "text-[var(--muted-foreground)]"}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
+              <span>${state.wakeLockActive ? "Activa" : "Pantalla"}</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Mobile Top Compact Bar -->
+        <div class="flex sm:hidden items-center justify-between gap-2 px-3 py-2.5 bg-[var(--card)] border-b border-[var(--card-border)] overflow-x-auto">
+          <div class="flex items-center gap-2 shrink-0">
+            <svg viewBox="0 0 40 40" class="w-7 h-7">
+              <circle cx="20" cy="20" r="16" fill="none" stroke="url(#osta-ring)" stroke-width="4"/>
+            </svg>
+            <span class="text-xs font-bold">Mi Recetario</span>
+          </div>
+          <div class="flex items-center gap-1">
+            ${items.map(it => `
+              <button data-action="rail" data-target="${it.id}" class="px-2.5 py-1.5 rounded-full text-xs font-medium ${it.active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">
+                ${escapeHtml(it.label)}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimersStrip() {
+      if (state.timers.length === 0) return "";
+      return `
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold flex items-center gap-1.5">⏱ Timers activos (${state.timers.length})</span>
+            <button data-action="clear-timers" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Cerrar todos</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${state.timers.map(t => `
+              <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border ${t.done ? "border-[var(--warning)]" : "border-[var(--card-border)]"}">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${escapeHtml(t.label)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(t.recipeTitle)}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span id="t-clock-${t.id}" class="font-mono text-sm font-bold tabular-nums ${t.done ? "text-[var(--warning)]" : ""}">
+                    ${t.done ? "¡LISTO!" : formatClock(t.remainingSec)}
+                  </span>
+                  <button data-action="toggle-timer" data-id="${t.id}" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+                    ${t.done ? "Repetir" : (t.running ? "Pausa" : "Seguir")}
+                  </button>
+                  <button data-action="remove-timer" data-id="${t.id}" class="text-xs text-[var(--muted-foreground)] px-1">✕</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOstaRecipeDetail() {
+      const r = DATA.recipes.find(x => x.id === state.activeRecipeId) || DATA.recipes[0];
+      const servings = state.servingsByRecipe[r.id] || r.baseServings;
+      const factor = servings / r.baseServings;
+      const docTabUrl = `https://docs.google.com/document/d/${DATA.docId}/edit?tab=${r.tabId}`;
+      const catObj = DATA.categories.find(c => c.id === r.category);
+      const inShop = (state.shoppingPlan[r.id] || 0) > 0;
+
+      if (state.cookMode === "step") {
+        return renderOstaStepFocus(r, factor);
+      }
+
+      return `
+        <div class="space-y-6">
+          <!-- Top Recipe Switcher Pills + Google Docs Action -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
+              ${DATA.recipes.map(item => `
+                <button data-action="select-recipe" data-id="${item.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${item.id === r.id ? "bg-[var(--foreground)] text-[var(--background)] shadow-sm" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
+                  ${escapeHtml(item.title)}
+                </button>
+              `).join("")}
+            </div>
+            <a href="${docTabUrl}" target="_blank" rel="noopener" title="Abrir pestaña en Google Docs" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)] shadow-sm hover:opacity-90">
+              <span>Google Doc</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+
+          <!-- OSTA HERO SECTION: Rounded Dish Card (Left) + Title, Description & Osta Stat Pills (Right) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5">
+              <div class="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-square max-h-72 w-full bg-[var(--card)] border border-[var(--card-border)] shadow-sm">
+                ${renderHeroVisual(r)}
+                <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] shadow-sm border border-[var(--card-border)]">
+                  ${escapeHtml(catObj ? catObj.name : "Receta")}
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4">
+              <div class="space-y-2 pb-4 border-b border-[var(--card-border)]">
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">${escapeHtml(r.title)}</h1>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  ${escapeHtml(r.subtitle)}
+                  ${r.sourceUrl ? ` <a href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener" class="underline font-medium text-[var(--foreground)]">(${escapeHtml(r.sourceName || "Fuente")})</a>` : ""}
+                </p>
+              </div>
+
+              <!-- Osta Iconic Metadata Pill Cards -->
+              <div class="flex flex-wrap items-stretch gap-2.5">
+                <!-- Pill 1: Fork & Knife Interactive Servings Scaler -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-sm">
+                  <svg class="w-4 h-4 text-[var(--foreground)] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M7 2v9a3 3 0 0 1-2 2.83V22H3v-8.17A3 3 0 0 1 1 11V2h2v7h1V2h2v7h1V2h2zm10 0c2.21 0 4 1.79 4 4v7h-3v9h-2v-9h-2V6c0-2.21 1.79-4 3-4z"/></svg>
+                  <button data-action="scale-delta" data-delta="-1" class="w-6 h-6 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold flex items-center justify-center">−</button>
+                  <span class="text-sm font-bold underline underline-offset-4 tabular-nums px-0.5" title="${escapeHtml(r.servingsLabel)}">${servings}</span>
+                  <button data-action="scale-delta" data-delta="1" class="w-6 h-6 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold flex items-center justify-center">+</button>
+                  ${factor !== 1 ? `<button data-action="scale-reset" class="text-xs text-[var(--muted-foreground)] hover:underline">1×</button>` : ""}
+                </div>
+
+                <!-- Pill 2: Osta Split Prep | Cook Card -->
+                <div class="inline-flex items-center gap-3.5 px-4 py-2 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-sm">
+                  <svg class="w-4 h-4 text-[var(--foreground)] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.41l3.29 3.3-1.42 1.41L11 13V7h2z"/></svg>
+                  <div class="text-center leading-tight">
+                    <div class="text-xs font-bold">${escapeHtml(r.prepTime)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Prep</div>
+                  </div>
+                  <div class="w-px h-6 bg-[var(--card-border)]"></div>
+                  <div class="text-center leading-tight">
+                    <div class="text-xs font-bold">${escapeHtml(r.cookTime)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Cook</div>
+                  </div>
+                </div>
+
+                <!-- Pill 3: Utensil / Storage Card -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-sm text-xs">
+                  <span class="font-semibold">${escapeHtml(r.utensil)}</span>
+                  <span class="text-[var(--muted-foreground)]">· ${escapeHtml(r.freezerNote)}</span>
+                </div>
+              </div>
+
+              <!-- Quick Osta Action Pills -->
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button data-action="cook-mode" data-mode="step" class="px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%); color: #FFFFFF;">
+                  ▶ Iniciar Modo Mesada (Paso a paso)
+                </button>
+                <button data-action="add-scaled-to-shop" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)] shadow-sm">
+                  ${inShop ? "✓ En Lista de Compras" : "+ A Lista de Compras"}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- OSTA MAIN 2-COLUMN CARDS: Ingredients (Left) + Directions (Right) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- Ingredients Card -->
+            <section class="md:col-span-5 bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold tracking-tight">Ingredientes</h2>
+                ${Object.keys(state.checkedIngredients).some(k => k.startsWith(r.id + ":") && state.checkedIngredients[k]) ? `
+                  <button data-action="clear-checks" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Limpiar</button>
+                ` : ""}
+              </div>
+
+              <div class="space-y-4">
+                ${r.ingredientGroups.map(g => `
+                  <div>
+                    ${g.group ? `<div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] pb-1.5">${escapeHtml(g.group)}</div>` : ""}
+                    <div class="divide-y divide-[var(--card-border)]">
+                      ${g.items.map(item => {
+                        const k = `${r.id}:${item.id}`;
+                        const checked = !!state.checkedIngredients[k];
+                        const qtyStr = formatScaledQtyOnly(item.amount, item.unit, factor);
+                        return `
+                          <div data-action="toggle-ing" data-key="${k}" class="flex items-center gap-3.5 py-3 cursor-pointer select-none group transition ${checked ? "opacity-45" : ""}">
+                            <!-- Osta Circular Checkbox -->
+                            <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition ${checked ? "bg-[var(--foreground)] border-transparent text-[var(--background)]" : "border-[var(--border)] group-hover:border-[var(--foreground)]"}">
+                              ${checked ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
+                            </span>
+                            <!-- Hand-crafted Ingredient Illustration ("el dibujito") -->
+                            ${getIngredientSvg(item)}
+                            <!-- Osta Inline Bold Quantity + Ingredient Name -->
+                            <div class="text-sm leading-snug min-w-0 ${checked ? "line-through" : ""}">
+                              ${qtyStr ? `<span class="font-bold">${escapeHtml(qtyStr)}</span> ` : ""}<span class="${qtyStr ? "" : "font-medium"}">${escapeHtml(item.name)}</span>
+                            </div>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- Directions & Notes Column -->
+            <div class="md:col-span-7 space-y-5">
+              <section class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-6 shadow-sm space-y-2">
+                <div class="flex items-center justify-between pb-1">
+                  <h2 class="text-lg font-bold tracking-tight">Preparación</h2>
+                  <div class="flex items-center gap-1">
+                    ${[{l:"3m",s:180},{l:"5m",s:300},{l:"10m",s:600}].map(q => `
+                      <button data-action="quick-timer" data-sec="${q.s}" data-label="Timer ${q.l}" class="px-2 py-1 rounded-full text-xs text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">+⏱${q.l}</button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="divide-y divide-[var(--card-border)]">
+                  ${r.steps.map((s, idx) => `
+                    <div class="py-4 first:pt-2 last:pb-1 flex items-start gap-4">
+                      <!-- Osta Large Standalone Bold Step Number -->
+                      <span class="text-xl font-bold tabular-nums w-6 shrink-0 leading-snug">${idx + 1}</span>
+                      <div class="space-y-2.5 min-w-0 flex-1">
+                        <p class="text-sm leading-relaxed">${escapeHtml(s.text)}</p>
+                        ${s.timers && s.timers.length > 0 ? `
+                          <div class="flex flex-wrap gap-2">
+                            ${s.timers.map(tm => `
+                              <button data-action="step-timer" data-sec="${tm.seconds}" data-label="${escapeHtml(tm.label)}" data-recipe="${escapeHtml(r.title)}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90">
+                                <span>⏱ ${escapeHtml(tm.label)} · ${formatDurationShort(tm.seconds)}</span>
+                              </button>
+                            `).join("")}
+                          </div>
+                        ` : ""}
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+
+              <!-- Minimalist Notes Card -->
+              <section class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-5 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold">Notas y qué cambiar la próxima</h3>
+                <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4">
+                  ${r.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
+                  ${(state.customNotes[r.id] || []).map((n, i) => `
+                    <li class="text-[var(--foreground)]">
+                      <span>${escapeHtml(n)}</span>
+                      <button data-action="copy-note-prompt" data-note="${escapeHtml(n)}" data-recipe="${escapeHtml(r.title)}" class="ml-2 underline text-xs">Pasar al Doc</button>
+                      <button data-action="del-note" data-idx="${i}" class="ml-1 text-[var(--muted-foreground)]">✕</button>
+                    </li>
+                  `).join("")}
+                </ul>
+                <div class="flex gap-2 pt-1">
+                  <input id="note-input" type="text" value="${escapeHtml(state.draftNote)}" placeholder="Anotar un ajuste para la próxima..." class="flex-1 px-3.5 py-2 rounded-full text-xs bg-[var(--background)] border border-[var(--card-border)] focus:outline-none" />
+                  <button data-action="save-note" class="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--foreground)] text-[var(--background)]">Guardar</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOstaStepFocus(r, factor) {
+      const stepIdx = state.currentStepByRecipe[r.id] || 0;
+      const step = r.steps[stepIdx] || r.steps[0];
+      const total = r.steps.length;
+      const pct = Math.round(((stepIdx + 1) / total) * 100);
+
+      return `
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button data-action="cook-mode" data-mode="full" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)]">
+              ← Volver a la ficha
+            </button>
+            <button data-action="toggle-step-ing" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)]">
+              ${state.showStepIngredients ? "Ocultar ingredientes" : "Ver ingredientes"}
+            </button>
+          </div>
+
+          ${state.showStepIngredients ? `
+            <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${r.ingredientGroups.flatMap(g => g.items).map(item => {
+                const qtyStr = formatScaledQtyOnly(item.amount, item.unit, factor);
+                return `
+                  <div class="flex items-center gap-2.5 py-1 text-xs">
+                    ${getIngredientSvg(item)}
+                    <div>${qtyStr ? `<span class="font-bold">${escapeHtml(qtyStr)}</span> ` : ""}${escapeHtml(item.name)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+
+          <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span class="font-bold">${escapeHtml(r.title)}</span>
+                <span class="font-semibold">Paso ${stepIdx + 1} de ${total}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${pct}%; background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%);"></div>
+              </div>
+            </div>
+
+            <div class="py-4 flex items-start gap-5">
+              <span class="text-4xl font-bold tabular-nums opacity-25 select-none">${stepIdx + 1}</span>
+              <p class="text-lg sm:text-2xl leading-relaxed font-medium">${escapeHtml(step.text)}</p>
+            </div>
+
+            ${step.timers && step.timers.length > 0 ? `
+              <div class="flex flex-wrap gap-2.5">
+                ${step.timers.map(tm => `
+                  <button data-action="step-timer" data-sec="${tm.seconds}" data-label="${escapeHtml(tm.label)}" data-recipe="${escapeHtml(r.title)}" class="px-4 py-2.5 rounded-full text-sm font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+                    ⏱ Iniciar ${escapeHtml(tm.label)} (${formatDurationShort(tm.seconds)})
+                  </button>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-[var(--card-border)]">
+              <button data-action="prev-step" ${stepIdx === 0 ? "disabled" : ""} class="px-5 py-3 rounded-full text-xs sm:text-sm font-semibold border border-[var(--card-border)] ${stepIdx === 0 ? "opacity-35 cursor-not-allowed" : "bg-[var(--background)]"}">
+                ← Anterior
+              </button>
+              ${stepIdx < total - 1 ? `
+                <button data-action="next-step" class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-sm" style="background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%); color: #FFFFFF;">
+                  Siguiente paso →
+                </button>
+              ` : `
+                <button data-action="cook-mode" data-mode="full" class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-[var(--foreground)] text-[var(--background)]">
+                  ✓ ¡Listo para servir!
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBrowseView() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = DATA.recipes.filter(r => {
+        if (state.selectedCategory !== "all" && r.category !== state.selectedCategory) return false;
+        if (state.freezerOnly && !r.freezer) return false;
+        if (!q) return true;
+        return r.title.toLowerCase().includes(q) ||
+          r.subtitle.toLowerCase().includes(q) ||
+          r.ingredientGroups.some(g => g.items.some(i => i.name.toLowerCase().includes(q)));
+      });
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h1 class="text-2xl font-bold tracking-tight">Mi Recetario</h1>
+            <div class="flex items-center gap-2">
+              <input id="search-input" type="text" value="${escapeHtml(state.search)}" placeholder="Buscar plato o ingrediente..." class="w-full sm:w-56 px-4 py-2 rounded-full text-xs bg-[var(--card)] border border-[var(--card-border)] focus:outline-none" />
+              <button data-action="toggle-freezer" class="px-3.5 py-2 rounded-full text-xs font-semibold border whitespace-nowrap ${state.freezerOnly ? "bg-[var(--foreground)] text-[var(--background)] border-transparent" : "bg-[var(--card)] border-[var(--card-border)] text-[var(--muted-foreground)]"}">
+                ❄ Freezer
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1">
+            <button data-action="cat" data-cat="all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.selectedCategory === "all" ? "bg-[var(--foreground)] text-[var(--background)]" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]"}">
+              Todas (${DATA.recipes.length})
+            </button>
+            ${DATA.categories.map(c => {
+              const count = DATA.recipes.filter(r => r.category === c.id).length;
+              return `
+                <button data-action="cat" data-cat="${c.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.selectedCategory === c.id ? "bg-[var(--foreground)] text-[var(--background)]" : "bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]"}">
+                  ${escapeHtml(c.name)} (${count})
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-8 text-center space-y-2">
+              <div class="text-sm font-bold">Esta categoría está lista para estrenar</div>
+              <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Mandame otro link de Osta, YouTube o tus notas sueltas en el chat para sumar la primera receta acá.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${filtered.map(r => {
+                const catName = (DATA.categories.find(c => c.id === r.category) || {}).name || "";
+                return `
+                  <div data-action="open-recipe" data-id="${r.id}" class="bg-[var(--card)] border border-[var(--card-border)] rounded-3xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition flex flex-col">
+                    <div class="aspect-[4/3] w-full relative overflow-hidden">
+                      ${renderHeroVisual(r)}
+                      <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)]">${escapeHtml(catName)}</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div class="space-y-1">
+                        <h2 class="text-base font-bold">${escapeHtml(r.title)}</h2>
+                        <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${escapeHtml(r.subtitle)}</p>
+                      </div>
+                      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+                        <span>🍴 ${r.baseServings} · ⏱ ${escapeHtml(r.totalTime)}</span>
+                        <span class="font-bold text-[var(--foreground)]">Cocinar →</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderShoppingView() {
+      const grouped = buildShoppingItems();
+      const categories = Object.keys(grouped);
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h1 class="text-2xl font-bold tracking-tight">Lista de Compras</h1>
+            ${categories.length > 0 ? `
+              <button data-action="copy-shopping" class="px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="background: linear-gradient(90deg, #FF5864 0%, #E45BF0 100%); color: #FFFFFF;">
+                Copiar para WhatsApp / Notas
+              </button>
+            ` : ""}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-5 shadow-sm space-y-3">
+              <h2 class="text-sm font-bold">Platos a cocinar</h2>
+              <div class="divide-y divide-[var(--card-border)]">
+                ${DATA.recipes.map(r => {
+                  const count = state.shoppingPlan[r.id] || 0;
+                  return `
+                    <div class="py-3 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold truncate">${escapeHtml(r.title)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">Base: ${r.baseServings} ${escapeHtml(r.servingsLabel)}</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button data-action="plan-delta" data-id="${r.id}" data-delta="-1" class="w-6 h-6 rounded-full bg-[var(--secondary)] text-xs font-bold">−</button>
+                        <span class="w-12 text-center text-xs font-bold tabular-nums">${count > 0 ? count : "—"}</span>
+                        <button data-action="plan-delta" data-id="${r.id}" data-delta="1" class="w-6 h-6 rounded-full bg-[var(--secondary)] text-xs font-bold">+</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="md:col-span-7 bg-[var(--card)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+              ${categories.length === 0 ? `
+                <p class="text-xs text-[var(--muted-foreground)] py-4">Elegí cuántas porciones vas a cocinar a la izquierda para armar la lista con sus dibujitos.</p>
+              ` : categories.map(cat => `
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] pb-1">${escapeHtml(cat)}</div>
+                  <div class="divide-y divide-[var(--card-border)]">
+                    ${grouped[cat].map(item => {
+                      const checked = !!state.checkedShopping[item.key];
+                      const qty = formatScaledQtyOnly(item.amount, item.unit, 1);
+                      return `
+                        <div data-action="toggle-shop-item" data-key="${escapeHtml(item.key)}" class="flex items-center gap-3.5 py-2.5 cursor-pointer select-none ${checked ? "opacity-45" : ""}">
+                          <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${checked ? "bg-[var(--foreground)] border-transparent text-[var(--background)]" : "border-[var(--border)]"}">
+                            ${checked ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
+                          </span>
+                          ${getIngredientSvg(item)}
+                          <div class="text-sm flex-1 min-w-0 ${checked ? "line-through" : ""}">
+                            ${qty ? `<span class="font-bold">${escapeHtml(qty)}</span> · ` : ""}${escapeHtml(item.name)}
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        ${state.toast ? `
+          <div class="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-bold shadow-lg">
+            ${escapeHtml(state.toast)}
+          </div>
+        ` : ""}
+        <div class="flex flex-col sm:flex-row min-h-full">
+          ${renderOstaSidebar()}
+          <main class="flex-1 min-w-0 max-w-5xl mx-auto px-4 sm:px-8 py-5 sm:py-7 space-y-5">
+            ${renderTimersStrip()}
+            ${state.view === "browse" ? renderBrowseView() : state.view === "shopping" ? renderShoppingView() : renderOstaRecipeDetail()}
+          </main>
+        </div>
+      `;
+
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", e => {
+          state.search = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const next = document.getElementById("search-input");
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+        });
+      }
+
+      const noteInput = document.getElementById("note-input");
+      if (noteInput) {
+        noteInput.addEventListener("input", e => { state.draftNote = e.target.value; });
+        noteInput.addEventListener("keydown", e => { if (e.key === "Enter") saveCurrentNote(); });
+      }
+    }
+
+    function saveCurrentNote() {
+      const text = state.draftNote.trim();
+      if (!text) return;
+      const rid = state.activeRecipeId;
+      if (!state.customNotes[rid]) state.customNotes[rid] = [];
+      state.customNotes[rid].push(text);
+      localStorage.setItem("recetario_osta_notes_v1", JSON.stringify(state.customNotes));
+      state.draftNote = "";
+      showToast("Nota guardada");
+    }
+
+    document.getElementById("app").addEventListener("click", e => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === "rail") {
+        const t = btn.dataset.target;
+        if (t === "browse") { state.view = "browse"; }
+        else if (t === "recipe") { state.view = "recipe"; state.cookMode = "full"; }
+        else if (t === "mesada") { state.view = "recipe"; state.cookMode = "step"; }
+        else if (t === "shopping") { state.view = "shopping"; }
+        render();
+      } else if (action === "wake-lock") {
+        toggleWakeLock();
+      } else if (action === "cat") {
+        state.selectedCategory = btn.dataset.cat;
+        render();
+      } else if (action === "toggle-freezer") {
+        state.freezerOnly = !state.freezerOnly;
+        render();
+      } else if (action === "open-recipe") {
+        state.activeRecipeId = btn.dataset.id;
+        state.view = "recipe";
+        state.cookMode = "full";
+        render();
+      } else if (action === "select-recipe") {
+        state.activeRecipeId = btn.dataset.id;
+        render();
+      } else if (action === "cook-mode") {
+        state.cookMode = btn.dataset.mode;
+        render();
+      } else if (action === "scale-delta") {
+        const rid = state.activeRecipeId;
+        const delta = parseInt(btn.dataset.delta, 10);
+        state.servingsByRecipe[rid] = Math.max(1, (state.servingsByRecipe[rid] || 1) + delta);
+        render();
+      } else if (action === "scale-reset") {
+        const r = DATA.recipes.find(x => x.id === state.activeRecipeId);
+        if (r) state.servingsByRecipe[r.id] = r.baseServings;
+        render();
+      } else if (action === "toggle-ing") {
+        const k = btn.dataset.key;
+        state.checkedIngredients[k] = !state.checkedIngredients[k];
+        render();
+      } else if (action === "clear-checks") {
+        const prefix = state.activeRecipeId + ":";
+        Object.keys(state.checkedIngredients).forEach(k => { if (k.startsWith(prefix)) delete state.checkedIngredients[k]; });
+        render();
+      } else if (action === "step-timer") {
+        startTimer(btn.dataset.label, parseInt(btn.dataset.sec, 10), btn.dataset.recipe);
+      } else if (action === "quick-timer") {
+        const r = DATA.recipes.find(x => x.id === state.activeRecipeId);
+        startTimer(btn.dataset.label, parseInt(btn.dataset.sec, 10), r ? r.title : "Timer");
+      } else if (action === "toggle-timer") {
+        const t = state.timers.find(x => x.id === parseInt(btn.dataset.id, 10));
+        if (t) {
+          if (t.done || t.remainingSec === 0) { t.remainingSec = t.totalSec; t.done = false; t.running = true; }
+          else t.running = !t.running;
+          render();
+        }
+      } else if (action === "remove-timer") {
+        state.timers = state.timers.filter(x => x.id !== parseInt(btn.dataset.id, 10));
+        render();
+      } else if (action === "clear-timers") {
+        state.timers = [];
+        render();
+      } else if (action === "prev-step") {
+        const rid = state.activeRecipeId;
+        state.currentStepByRecipe[rid] = Math.max(0, (state.currentStepByRecipe[rid] || 0) - 1);
+        render();
+      } else if (action === "next-step") {
+        const r = DATA.recipes.find(x => x.id === state.activeRecipeId);
+        if (r) state.currentStepByRecipe[r.id] = Math.min(r.steps.length - 1, (state.currentStepByRecipe[r.id] || 0) + 1);
+        render();
+      } else if (action === "toggle-step-ing") {
+        state.showStepIngredients = !state.showStepIngredients;
+        render();
+      } else if (action === "save-note") {
+        saveCurrentNote();
+      } else if (action === "del-note") {
+        const arr = state.customNotes[state.activeRecipeId] || [];
+        arr.splice(parseInt(btn.dataset.idx, 10), 1);
+        localStorage.setItem("recetario_osta_notes_v1", JSON.stringify(state.customNotes));
+        render();
+      } else if (action === "copy-note-prompt") {
+        copyText(`Agregá esta nota en "${btn.dataset.recipe}" dentro de Mi Recetario: "${btn.dataset.note}"`, "Pedido copiado para pegar en el chat");
+      } else if (action === "add-scaled-to-shop") {
+        const rid = state.activeRecipeId;
+        state.shoppingPlan[rid] = state.servingsByRecipe[rid];
+        showToast("Agregado a Lista de Compras");
+      } else if (action === "plan-delta") {
+        const rid = btn.dataset.id;
+        state.shoppingPlan[rid] = Math.max(0, (state.shoppingPlan[rid] || 0) + parseInt(btn.dataset.delta, 10));
+        render();
+      } else if (action === "toggle-shop-item") {
+        const k = btn.dataset.key;
+        state.checkedShopping[k] = !state.checkedShopping[k];
+        render();
+      } else if (action === "copy-shopping") {
+        const grouped = buildShoppingItems();
+        const lines = ["🛒 LISTA DE COMPRAS — MI RECETARIO", ""];
+        Object.keys(grouped).forEach(cat => {
+          const pending = grouped[cat].filter(i => !state.checkedShopping[i.key]);
+          if (!pending.length) return;
+          lines.push(`*${cat}*`);
+          pending.forEach(i => {
+            const qty = formatScaledQtyOnly(i.amount, i.unit, 1);
+            lines.push(`- ${qty ? qty + " " : ""}${i.name}`);
+          });
+          lines.push("");
+        });
+        copyText(lines.join("\n").trim(), "Lista copiada");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
