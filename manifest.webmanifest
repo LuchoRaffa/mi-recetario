@@ -1,11 +1,11 @@
 {
   "name": "Mi Recetario — Modo Cocina",
   "short_name": "Recetario",
-  "description": "Recetario personal estilo Osta con escalador de porciones, timers y lista de compras.",
+  "description": "Tu recetario personal con menú por categorías, escalador de porciones, timers y lista de compras.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F8F8FA",
-  "theme_color": "#18181B",
+  "background_color": "#F6F2EA",
+  "theme_color": "#B84A27",
   "icons": [
     {
       "src": "icon.svg",
