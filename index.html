@@ -1219,6 +1219,131 @@
     "Las cantidades ya están duplicadas respecto al TikTok de Paulina Cocina (para 2 personas rinde justo así).",
     "El secreto para que no pidan kilos de harina es cocinar siempre la batata al horno, nunca hervida."
   ]
+},
+        {
+  "id": "tortilla-de-papas",
+  "title": "Tortilla de papas española",
+  "category": "principales",
+  "categories": [
+    "principales",
+    "entradas"
+  ],
+  "tabId": "t.4wt7geg90iiy",
+  "photoKey": "tortilla",
+  "heroArt": "tortilla",
+  "subtitle": "Papas y cebolla confitadas a fuego bajo, mezcladas en caliente con huevo y reposadas para un centro bien cremoso.",
+  "sourceName": "Receta propia",
+  "sourceUrl": null,
+  "prepTime": "15 min",
+  "cookTime": "35 min",
+  "totalTime": "50 min",
+  "utensil": "Sartén antiadh. (22–24 cm)",
+  "freezer": false,
+  "freezerNote": "Al momento",
+  "baseServings": 2,
+  "servingsLabel": "porciones",
+  "ingredientGroups": [
+    {
+      "group": null,
+      "items": [
+        {
+          "id": "tor-pap",
+          "icon": "onion",
+          "name": "papas medianas (~750 g; en láminas a la mitad)",
+          "shopName": "Papas medianas",
+          "amount": 4,
+          "unit": "u.",
+          "shopCategory": "Verdulería"
+        },
+        {
+          "id": "tor-ceb",
+          "icon": "onion",
+          "name": "cebolla mediana (en juliana fina)",
+          "shopName": "Cebolla",
+          "amount": 1,
+          "unit": "u.",
+          "shopCategory": "Verdulería"
+        },
+        {
+          "id": "tor-hue",
+          "icon": "mustard",
+          "name": "huevos (6 a 8 según tamaño)",
+          "shopName": "Huevos",
+          "amount": 7,
+          "unit": "u.",
+          "shopCategory": "Panadería y Lácteos"
+        },
+        {
+          "id": "tor-ace",
+          "icon": "olive_oil",
+          "name": "Aceite abundante para pochar (+ chorrito para cuajar)",
+          "shopName": "Aceite",
+          "amount": null,
+          "unit": "",
+          "shopCategory": "Almacén"
+        },
+        {
+          "id": "tor-sal",
+          "icon": "salt_pepper",
+          "name": "Sal y pimienta negra recién molida",
+          "shopName": "Sal y pimienta",
+          "amount": null,
+          "unit": "",
+          "shopCategory": "Especias"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": "Corte parejo: pelá las papas, cortalas a la mitad a lo largo y luego en láminas finas (~3 mm). Cortá la cebolla en juliana fina.",
+      "timers": []
+    },
+    {
+      "text": "Pochado a fuego bajo: calentá abundante aceite a fuego suave (sin temperatura de fritura fuerte). Sumá la papa y la cebolla con una pizca de sal y confitá 20–25 minutos removiendo cada tanto, hasta que la papa esté bien tierna casi desarmándose y la cebolla dulce.",
+      "timers": [
+        {
+          "label": "Pochar papas",
+          "seconds": 1350
+        }
+      ]
+    },
+    {
+      "text": "Escurrido y mezcla en caliente: colá bien el aceite (podés guardarlo para reutilizar). Batí apenas los huevos en un bol grande con sal y pimienta, volcá encima las papas y cebollas todavía calientes e integrá suavemente.",
+      "timers": []
+    },
+    {
+      "text": "Reposo clave (5 a 15 min): dejá descansar la mezcla entre 5 y 15 minutos antes de ir al fuego para que el calor espese apenas el huevo y amalgame bien.",
+      "timers": [
+        {
+          "label": "Reposo mezcla",
+          "seconds": 600
+        }
+      ]
+    },
+    {
+      "text": "Cuajado del primer lado: precalentá una sartén antiadherente con un chorrito de aceite a fuego medio-fuerte. Volcá la mezcla, acomodá los bordes y cociná no más de 4–5 minutos (menos si la querés bien babé).",
+      "timers": [
+        {
+          "label": "Lado 1 (máx 5m)",
+          "seconds": 270
+        }
+      ]
+    },
+    {
+      "text": "Vuelta y terminación: apoyá un plato llano grande sobre la sartén, girá con decisión y volvé a deslizar la tortilla para cuajar el segundo lado apenas 1 a 2 minutos. Retirá y serví.",
+      "timers": [
+        {
+          "label": "Lado 2 (1–2m)",
+          "seconds": 90
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Proporción de oro: ~1 huevo cada 100–120 g de papa (para 3–4 papas medianas, 6 a 8 huevos según tamaño deja el centro bien jugoso).",
+    "Medir las papas en la misma sartén antes de empezar ayuda a clavar el grosor ideal."
+  ]
 }
       ]
     };
@@ -1448,7 +1573,8 @@
       risotto: ["photos/risotto.jpg"],
       pan_pita: ["photos/pan_pita.jpg"],
       gyros: ["photos/gyros.jpg"],
-      masa_empanada: ["photos/masa_empanada.jpg"]
+      masa_empanada: ["photos/masa_empanada.jpg"],
+      tortilla: ["photos/tortilla1.jpg", "photos/tortilla2.jpg"]
     };
 
     const CATEGORY_SVGS = {
@@ -2315,7 +2441,8 @@
       ["pollo", "pechuga", "pechugas", "suprema", "supremas"],
       ["pan pita", "pita", "pan arabe"],
       ["crema", "crema de leche", "crema para cocinar", "nata"],
-      ["oliva", "aceite de oliva"]
+      ["oliva", "aceite de oliva"],
+      ["papa", "papas", "patata", "patatas"]
     ];
 
     function getExpandedSearchTerms(rawQuery) {
