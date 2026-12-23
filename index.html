@@ -2304,7 +2304,7 @@
 
     const INGREDIENT_SYNONYM_GROUPS = [
       ["camaron", "camarones", "gamba", "gambas", "langostino", "langostinos"],
-      ["carne picada", "carne molida", "roast beef", "bola de lomo", "paleta", "nalga", "cuadrada", "carnaza", "carne cortada a cuchillo", "picada"],
+      ["carne picada", "carne molida", "roast beef", "bola de lomo", "paleta", "nalga", "cuadrada", "carnaza", "carne cortada a cuchillo"],
       ["calabaza", "anco", "zapallo", "cabutia"],
       ["batata", "batatas", "boniato", "boniatos", "camote"],
       ["maicena", "almidon de maiz", "fecula de maiz"],
@@ -2470,7 +2470,7 @@
                     <div data-action="open-recipe" data-id="${r.id}" class="group bg-[var(--card)] border border-[var(--card-border)] rounded-3xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md hover:border-[var(--primary)]/40 transition flex flex-col">
                       <div class="aspect-[4/3] w-full relative overflow-hidden bg-[var(--secondary)]">
                         ${renderHeroVisual(r)}
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)]/95 border border-[var(--card-border)]">${escapeHtml(catName)}</span>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] shadow-sm border border-[var(--card-border)]">${escapeHtml(catName)}</span>
                       </div>
                       <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                         <div class="space-y-1">
