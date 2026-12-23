@@ -1,0 +1,344 @@
+{
+  "docId": "1w7zEximjLLjHEvJYaBJ7M7HdU8Eq70YvecGPa36C88s",
+  "docUrl": "https://docs.google.com/document/d/1w7zEximjLLjHEvJYaBJ7M7HdU8Eq70YvecGPa36C88s/edit?tab=t.0",
+  "updatedAt": "2026-12-17",
+  "categories": [
+    {
+      "id": "entradas",
+      "name": "Entradas y Tapas",
+      "tabId": "t.sxv54juk4xwg",
+      "description": "Picadas, cazuelas chicas, tapeo y entradas para compartir."
+    },
+    {
+      "id": "principales",
+      "name": "Platos Principales",
+      "tabId": "t.4wt7geg90iiy",
+      "description": "Carnes, guisos, pastas, arroces, salteados y platos de horno."
+    },
+    {
+      "id": "panificados",
+      "name": "Panificados y Masas",
+      "tabId": "t.23p3ie49u8om",
+      "description": "Masa madre, baguettes, pan pita, empanadas y masas caseras."
+    },
+    {
+      "id": "guarniciones",
+      "name": "Guarniciones y Salsas",
+      "tabId": "t.8fs3fxxnz813",
+      "description": "Papas, verduras al horno, arroces, aderezos y salsas."
+    },
+    {
+      "id": "desayunos",
+      "name": "Desayunos y Básicos",
+      "tabId": "t.dw5twoirraxo",
+      "description": "Yogur casero, preparaciones base y congelables."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "gambas-al-ajillo",
+      "title": "Gambas al ajillo",
+      "category": "entradas",
+      "tabId": "t.sxv54juk4xwg",
+      "photoKey": "gambas",
+      "heroArt": "gambas",
+      "subtitle": "Las medidas están hechas para una tapa de gambas, o sea poquitos (una cazuela).",
+      "sourceName": "Osta",
+      "sourceUrl": "https://ostarecipes.com/s/recipes/B1eksOxiWn0oYWWu9ggq",
+      "prepTime": "10 min",
+      "cookTime": "10 min",
+      "totalTime": "20 min",
+      "utensil": "Sartén / Cazuela",
+      "freezer": false,
+      "freezerNote": "Al momento",
+      "baseServings": 2,
+      "servingsLabel": "porciones",
+      "ingredientGroups": [
+        {
+          "group": null,
+          "items": [
+            { "id": "gam-cam", "icon": "shrimp", "name": "de camarones/gambas", "shopName": "Camarones o gambas", "amount": 250, "unit": "g", "shopCategory": "Pescadería" },
+            { "id": "gam-ajo", "icon": "garlic", "name": "o 4 dientes de ajo", "shopName": "Dientes de ajo", "amount": 3, "unit": "dientes", "shopCategory": "Verdulería" },
+            { "id": "gam-oliva", "icon": "olive_oil", "name": "Aceite de oliva", "shopName": "Aceite de oliva", "amount": null, "unit": "", "shopCategory": "Almacén" },
+            { "id": "gam-aji", "icon": "chili", "name": "Ají molido", "shopName": "Ají molido", "amount": null, "unit": "", "shopCategory": "Especias" },
+            { "id": "gam-pim", "icon": "paprika", "name": "Pimentón (y perejil opcional)", "shopName": "Pimentón", "amount": null, "unit": "", "shopCategory": "Especias" }
+          ]
+        }
+      ],
+      "steps": [
+        { "text": "Cortá el ajo en láminas gruesas y uniformes.", "timers": [] },
+        { "text": "Colocá en una sartén un buen chorro de aceite de oliva y, con el aceite en frío, echá el ajo.", "timers": [] },
+        { "text": "A fuego bajo dejá que se extraiga el sabor del ajo removiendo constantemente.", "timers": [] },
+        { "text": "Una vez que el aceite burbujee, echá un poco de ají molido.", "timers": [] },
+        { "text": "Una vez se empiecen a dorar los bordes de los ajos, echá los camarones y doralos por 2 a 3 min.", "timers": [{ "label": "Dorar gambas", "seconds": 150 }] },
+        { "text": "Serví los camarones con el aceite y el ajo y condimentá por encima con pimentón y/o perejil.", "timers": [] }
+      ],
+      "notes": [
+        "Las medidas rinden una cazuela chica tipo tapa para 2; duplicar o triplicar si va como plato principal.",
+        "Arrancar el ajo en aceite frío a fuego bajo evita que se queme y amargue."
+      ]
+    },
+    {
+      "id": "paella-tio-diego",
+      "title": "Paella",
+      "category": "principales",
+      "tabId": "t.4wt7geg90iiy",
+      "photoKey": "paella",
+      "heroArt": "paella",
+      "subtitle": "Receta heredada del tío Diego.",
+      "sourceName": "Osta",
+      "sourceUrl": "https://ostarecipes.com/s/recipes/IKu82mB7RhbKnAyXRzGE",
+      "prepTime": "30 min",
+      "cookTime": "1 h",
+      "totalTime": "1 h 30 min",
+      "utensil": "Paellera",
+      "freezer": false,
+      "freezerNote": "Al momento",
+      "baseServings": 10,
+      "servingsLabel": "porciones",
+      "ingredientGroups": [
+        {
+          "group": "Sofrito y arroz",
+          "items": [
+            { "id": "pae-arroz", "icon": "rice", "name": "de arroz", "shopName": "Arroz para paella", "amount": 1000, "unit": "g", "shopCategory": "Almacén" },
+            { "id": "pae-ceb", "icon": "onion", "name": "cebollas picadas", "shopName": "Cebollas", "amount": 4, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "pae-ajo", "icon": "garlic", "name": "de ajo picados", "shopName": "Dientes de ajo", "amount": 3, "unit": "dientes", "shopCategory": "Verdulería" },
+            { "id": "pae-aceite", "icon": "olive_oil", "name": "Un buen chorro de aceite de oliva", "shopName": "Aceite de oliva", "amount": null, "unit": "", "shopCategory": "Almacén" },
+            { "id": "pae-caldo", "icon": "broth", "name": "de caldo de pescado o verdura", "shopName": "Caldo de pescado / verdura", "amount": 2000, "unit": "ml", "shopCategory": "Pescadería" },
+            { "id": "pae-cond", "icon": "saffron", "name": "Sal, pimienta, pimentón, azafrán y condimento para paella", "shopName": "Azafrán y condimento para paella", "amount": null, "unit": "", "shopCategory": "Especias" },
+            { "id": "pae-limon", "icon": "lemon", "name": "limones cortados", "shopName": "Limones", "amount": 4, "unit": "u.", "shopCategory": "Verdulería" }
+          ]
+        },
+        {
+          "group": "Mariscos",
+          "items": [
+            { "id": "pae-calamar", "icon": "squid", "name": "tubos de calamar (anillas + tentáculos)", "shopName": "Tubos de calamar", "amount": 3, "unit": "u.", "shopCategory": "Pescadería" },
+            { "id": "pae-cam", "icon": "shrimp", "name": "de camarones", "shopName": "Camarones", "amount": 250, "unit": "g", "shopCategory": "Pescadería" },
+            { "id": "pae-berb", "icon": "shellfish", "name": "de berberechos", "shopName": "Berberechos", "amount": 250, "unit": "g", "shopCategory": "Pescadería" },
+            { "id": "pae-mej", "icon": "shellfish", "name": "de mejillones con valva (o 250 g sin valva)", "shopName": "Mejillones", "amount": 400, "unit": "g", "shopCategory": "Pescadería" },
+            { "id": "pae-lang", "icon": "shrimp", "name": "langostinos enteros", "shopName": "Langostinos enteros", "amount": 8, "unit": "u.", "shopCategory": "Pescadería" }
+          ]
+        }
+      ],
+      "steps": [
+        { "text": "Echá un chorrito generoso de aceite de oliva y sofreí la cebolla y el ajo previamente picados.", "timers": [{ "label": "Rehogar cebolla", "seconds": 300 }] },
+        { "text": "5 minutos después de echar la cebolla, sumá los calamares cortados en anillas y sus tentáculos. Condimentá con sal, pimienta y condimento para pescado.", "timers": [] },
+        { "text": "Una vez dorada la cebolla, incorporá berberechos y mejillones y condimentá abundantemente. Dorá por 5 minutos.", "timers": [{ "label": "Dorar mariscos", "seconds": 300 }] },
+        { "text": "Incorporá todo el arroz y dorá/nacará durante 5 minutos.", "timers": [{ "label": "Dorar arroz", "seconds": 300 }] },
+        { "text": "Incorporá 1 litro de caldo desglasando el fondo si es posible y revolviendo. Condimentá con todo.", "timers": [] },
+        { "text": "Una vez absorbido, agregá 1 litro más de caldo o agua y volvé a condimentar.", "timers": [] },
+        { "text": "Cuando absorba el caldo, probá el grano: si el arroz está listo pasá al siguiente paso; si no, agregá un poco más de caldo.", "timers": [] },
+        { "text": "Agregá los camarones y revolvé. Inmediatamente acomodá los langostinos arriba; esperá 2 minutos y dalos vuelta.", "timers": [{ "label": "Langostinos lado 1", "seconds": 120 }] },
+        { "text": "Apagá el fuego, agregá los limones cortados y espolvoreá azafrán por encima de todo. Esperá 5 minutos de reposo y serví (opcional: golpe de horno).", "timers": [{ "label": "Reposo final", "seconds": 300 }] }
+      ],
+      "notes": [
+        "El limón le da muchísimo gusto: es fundamental.",
+        "El caldo es opcional pero muy recomendado: puede hacerse con caldo de pescado, verdura, restos del pescado y recortes de las verduras picadas."
+      ]
+    },
+    {
+      "id": "risotto-de-calabaza",
+      "title": "Risotto de calabaza",
+      "category": "principales",
+      "tabId": "t.4wt7geg90iiy",
+      "photoKey": "risotto",
+      "heroArt": "risotto",
+      "subtitle": "Arroz carnaroli cremoso con puré de anco asado al horno, parmesano y queso azul por encima.",
+      "sourceName": "Osta",
+      "sourceUrl": "https://ostarecipes.com/s/recipes/waiqE06fMFNR0nhxFjiF",
+      "prepTime": "30 min",
+      "cookTime": "1 h 20 min",
+      "totalTime": "1 h 50 min",
+      "utensil": "Horno + Sartén/Olla",
+      "freezer": false,
+      "freezerNote": "Al momento",
+      "baseServings": 6,
+      "servingsLabel": "porciones",
+      "ingredientGroups": [
+        {
+          "group": null,
+          "items": [
+            { "id": "ris-arroz", "icon": "rice", "name": "de arroz carnaroli", "shopName": "Arroz carnaroli", "amount": 700, "unit": "g", "shopCategory": "Almacén" },
+            { "id": "ris-anco", "icon": "pumpkin", "name": "ancos de calabaza", "shopName": "Ancos de calabaza", "amount": 2, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "ris-ceb", "icon": "onion", "name": "cebollas medianas (bien chiquitas)", "shopName": "Cebollas medianas", "amount": 3, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "ris-ajo", "icon": "garlic", "name": "de ajo", "shopName": "Dientes de ajo", "amount": 6, "unit": "dientes", "shopCategory": "Verdulería" },
+            { "id": "ris-mant", "icon": "butter", "name": "de manteca", "shopName": "Manteca", "amount": 100, "unit": "g", "shopCategory": "Panadería y Lácteos" },
+            { "id": "ris-caldo", "icon": "broth", "name": "calditos de verdura (en agua caliente)", "shopName": "Calditos de verdura", "amount": 2, "unit": "u.", "shopCategory": "Almacén" },
+            { "id": "ris-parm", "icon": "cheese", "name": "de parmesano rallado", "shopName": "Queso parmesano", "amount": 200, "unit": "g", "shopCategory": "Panadería y Lácteos" },
+            { "id": "ris-azul", "icon": "cheese", "name": "Queso azul para servir por encima", "shopName": "Queso azul", "amount": null, "unit": "", "shopCategory": "Panadería y Lácteos" }
+          ]
+        }
+      ],
+      "steps": [
+        { "text": "Cortá la calabaza en mitades y cocinala a horno fuerte por 1 hora apoyada boca abajo (sobre su interior). Una vez cocida, pisala como puré puro (sin leche ni manteca).", "timers": [{ "label": "Hornear calabaza", "seconds": 3600 }] },
+        { "text": "Picá la cebolla bien bien chiquita y picá el ajo.", "timers": [] },
+        { "text": "Echá en la sartén u olla un chorro de aceite de oliva y un poco de manteca. Cociná la cebolla y el ajo hasta que apenas doren.", "timers": [] },
+        { "text": "Una vez dorada la cebolla, colocá el arroz y nacaralo por 1 minuto.", "timers": [{ "label": "Nacarar arroz", "seconds": 60 }] },
+        { "text": "Andá agregando caldo caliente procurando que siempre cubra todo el arroz y sin dejar de revolver (~20 min en total).", "timers": [{ "label": "Risotto mitad 1", "seconds": 600 }, { "label": "Risotto mitad 2", "seconds": 600 }] },
+        { "text": "A mitad de cocción del arroz, agregá el puré de calabaza asada.", "timers": [] },
+        { "text": "Apagá el fuego y mantecá colocando la manteca restante y el queso parmesano.", "timers": [] },
+        { "text": "Serví en el plato coronando con queso azul desgranado por encima.", "timers": [] }
+      ],
+      "notes": [
+        "La cebolla tiene que estar picada bien, bien chiquita."
+      ]
+    },
+    {
+      "id": "lasana-de-carne",
+      "title": "Lasaña de carne",
+      "category": "principales",
+      "tabId": "t.4wt7geg90iiy",
+      "photoKey": null,
+      "heroArt": "lasana",
+      "subtitle": "Típica lasaña clásica de carne con bolognesa casera, salsa blanca y reggianito gratinado.",
+      "sourceName": "Osta",
+      "sourceUrl": "https://ostarecipes.com/s/recipes/pvdQh3UdMQJVhBodBtB2",
+      "prepTime": "30 min",
+      "cookTime": "1 h 30 min",
+      "totalTime": "2 h",
+      "utensil": "Fuente de horno",
+      "freezer": true,
+      "freezerNote": "Apto freezer",
+      "baseServings": 3,
+      "servingsLabel": "porciones",
+      "ingredientGroups": [
+        {
+          "group": "Salsa bolognesa",
+          "items": [
+            { "id": "las-carne", "icon": "meat", "name": "de roast beef (cortado a cuchillo o picado)", "shopName": "Roast beef", "amount": 500, "unit": "g", "shopCategory": "Carnicería" },
+            { "id": "las-tom", "icon": "tomato", "name": "Tomate triturado", "shopName": "Tomate triturado", "amount": null, "unit": "", "shopCategory": "Almacén" },
+            { "id": "las-ceb", "icon": "onion", "name": "cebollas", "shopName": "Cebollas", "amount": 3, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "las-mor", "icon": "bell_pepper", "name": "morrón", "shopName": "Morrón", "amount": 1, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "las-zan", "icon": "carrot", "name": "zanahoria", "shopName": "Zanahoria", "amount": 1, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "las-cond", "icon": "paprika", "name": "Pimentón, orégano y ají molido", "shopName": "Pimentón, orégano y ají molido", "amount": null, "unit": "", "shopCategory": "Especias" }
+          ]
+        },
+        {
+          "group": "Salsa blanca",
+          "items": [
+            { "id": "las-leche", "icon": "milk", "name": "de leche tibia", "shopName": "Leche", "amount": 500, "unit": "ml", "shopCategory": "Panadería y Lácteos" },
+            { "id": "las-mant", "icon": "butter", "name": "de manteca", "shopName": "Manteca", "amount": 50, "unit": "g", "shopCategory": "Panadería y Lácteos" },
+            { "id": "las-har", "icon": "flour", "name": "de harina", "shopName": "Harina", "amount": 50, "unit": "g", "shopCategory": "Almacén" },
+            { "id": "las-nuez", "icon": "saffron", "name": "Nuez moscada, sal y pimienta", "shopName": "Nuez moscada", "amount": null, "unit": "", "shopCategory": "Especias" }
+          ]
+        },
+        {
+          "group": "Armado",
+          "items": [
+            { "id": "las-tapas", "icon": "pasta", "name": "Tapas de lasaña (hidratadas)", "shopName": "Tapas de lasaña", "amount": null, "unit": "", "shopCategory": "Pastas / Almacén" },
+            { "id": "las-queso", "icon": "cheese", "name": "Queso Reggianito", "shopName": "Queso Reggianito", "amount": null, "unit": "", "shopCategory": "Panadería y Lácteos" }
+          ]
+        }
+      ],
+      "steps": [
+        { "text": "Bolognesa: dorá la carne a fuego fuerte (previamente cortada a cuchillo o picada).", "timers": [] },
+        { "text": "Sofreí la cebolla, el morrón y la zanahoria hasta que estén transparentes.", "timers": [] },
+        { "text": "Reincorporá la carne, echá el tomate triturado y cociná hasta que reduzca. Condimentá con pimentón, orégano, ají molido, sal y pimienta.", "timers": [] },
+        { "text": "Salsa blanca: a fuego medio dejá derretir la manteca. Incorporá de golpe toda la harina y mezclá constantemente durante 2 min hasta que esté dorado e integrado.", "timers": [{ "label": "Cocinar roux", "seconds": 120 }] },
+        { "text": "Incorporá la leche tibia de a poco dejando que homogeneice en cada tanda. Cociná hasta que espese, salpimentá y sumá nuez moscada.", "timers": [] },
+        { "text": "Armado: poné un poco de salsa en el fondo de la fuente y armá capas de tapa de lasaña (previamente hidratadas), bolognesa, salsa blanca y reggianito.", "timers": [] },
+        { "text": "Terminá con tapa de lasaña, salsa blanca y queso, y gratiná a horno fuerte por 15 min.", "timers": [{ "label": "Gratinar lasaña", "seconds": 900 }] }
+      ],
+      "notes": [
+        "En Osta esta receta no tenía foto subida todavía; podés sacarle una la próxima vez que la prepares."
+      ]
+    },
+    {
+      "id": "albondigas-salsa-espanola",
+      "title": "Albóndigas en salsa española",
+      "category": "principales",
+      "tabId": "t.4wt7geg90iiy",
+      "photoKey": null,
+      "heroArt": "albondigas",
+      "subtitle": "Masa casera sin huevo con salsa reducida de verduras caramelizadas, vino tinto y caldo.",
+      "sourceName": "Eric Lahuerta",
+      "sourceUrl": "http://www.youtube.com/watch?v=X-njzuMB4ZA",
+      "prepTime": "25 min",
+      "cookTime": "50 min",
+      "totalTime": "1 h 15 min",
+      "utensil": "Cazuela + Mixer",
+      "freezer": true,
+      "freezerNote": "Apto freezer",
+      "baseServings": 6,
+      "servingsLabel": "porciones",
+      "ingredientGroups": [
+        {
+          "group": "Para las albóndigas",
+          "items": [
+            { "id": "alb-carne", "icon": "meat", "name": "de carne picada", "shopName": "Carne picada", "amount": 1000, "unit": "g", "shopCategory": "Carnicería" },
+            { "id": "alb-ajo", "icon": "garlic", "name": "de ajo picados", "shopName": "Dientes de ajo", "amount": 3, "unit": "dientes", "shopCategory": "Verdulería" },
+            { "id": "alb-mostaza", "icon": "mustard", "name": "de mostaza", "shopName": "Mostaza", "amount": 2, "unit": "cdas", "shopCategory": "Almacén" },
+            { "id": "alb-pan", "icon": "bread", "name": "de miga de pan (remojada en leche, sin huevo)", "shopName": "Miga de pan", "amount": 80, "unit": "g", "shopCategory": "Panadería y Lácteos" },
+            { "id": "alb-leche", "icon": "milk", "name": "Leche para remojar el pan", "shopName": "Leche", "amount": null, "unit": "", "shopCategory": "Panadería y Lácteos" },
+            { "id": "alb-cond", "icon": "paprika", "name": "Pimentón, nuez moscada (o baharat), orégano/tomillo", "shopName": "Condimentos", "amount": null, "unit": "", "shopCategory": "Especias" },
+            { "id": "alb-harina", "icon": "flour", "name": "Harina común (capa fina para enharinar)", "shopName": "Harina común", "amount": null, "unit": "", "shopCategory": "Almacén" },
+            { "id": "alb-aceite1", "icon": "olive_oil", "name": "Aceite para sellar", "shopName": "Aceite", "amount": null, "unit": "", "shopCategory": "Almacén" }
+          ]
+        },
+        {
+          "group": "Para la salsa española",
+          "items": [
+            { "id": "alb-cebolla", "icon": "onion", "name": "cebollas", "shopName": "Cebollas", "amount": 2, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "alb-zanahoria", "icon": "carrot", "name": "zanahorias", "shopName": "Zanahorias", "amount": 2, "unit": "u.", "shopCategory": "Verdulería" },
+            { "id": "alb-vino", "icon": "wine", "name": "de vino tinto", "shopName": "Vino tinto", "amount": 400, "unit": "ml", "shopCategory": "Almacén" },
+            { "id": "alb-caldo", "icon": "broth", "name": "de caldo de carne", "shopName": "Caldo de carne", "amount": 1000, "unit": "ml", "shopCategory": "Almacén" },
+            { "id": "alb-oliva", "icon": "olive_oil", "name": "Aceite de oliva (o aceite limpio del sellado)", "shopName": "Aceite de oliva", "amount": null, "unit": "", "shopCategory": "Almacén" },
+            { "id": "alb-salpim", "icon": "salt_pepper", "name": "Sal y pimienta negra recién molida", "shopName": "Sal y pimienta negra", "amount": null, "unit": "", "shopCategory": "Especias" }
+          ]
+        }
+      ],
+      "steps": [
+        { "text": "Remojá el pan en leche unos minutos. En un bowl grande, mezclá la carne picada con el ajo, la mostaza, los condimentos y el pan remojado. Amasá bien 2 a 3 minutos para que la proteína ligue.", "timers": [{ "label": "Amasar mezcla", "seconds": 180 }] },
+        { "text": "Frotate apenas un poco de aceite en las manos para armar las albóndigas lisas y sin poros. Pasalas por harina común y sacudí bien para que quede una capa muy finita.", "timers": [] },
+        { "text": "Calentá bien una cazuela o sartén ancha con aceite y sellá las albóndigas en tandas girándolas para dorar por todos lados. Retiralas apenas tomen color.", "timers": [] },
+        { "text": "Cortá las cebollas y las zanahorias en trozos grandes (2–3 cm). En la cazuela limpia con parte del aceite recuperado, cocinalas con sal y pimienta unos 30 minutos hasta caramelizar.", "timers": [{ "label": "Caramelizar sofrito", "seconds": 1800 }] },
+        { "text": "Subí el fuego, volcá el vino tinto y dejá evaporar el alcohol 2 a 3 minutos. Sumá el caldo, llevá a hervor y cociná entre 5 y 10 minutos.", "timers": [{ "label": "Evaporar alcohol", "seconds": 180 }, { "label": "Hervor con caldo", "seconds": 480 }] },
+        { "text": "Procesá toda la salsa con mixer hasta que quede bien fina y pasala por un colador de malla fina de vuelta a la cazuela para lograr textura lisa y brillante.", "timers": [] },
+        { "text": "Devolvé las albóndigas a la cazuela con la salsa, integrá suavemente y cociná 5 minutos a fuego bajo para terminar la cocción.", "timers": [{ "label": "Cocción final", "seconds": 300 }] }
+      ],
+      "notes": [
+        "El pan con leche se puede dejar preparado en la heladera de un día para el otro sin problema.",
+        "Versión adaptada sin puerro ni tomate en la salsa (solo cebolla y zanahoria).",
+        "De un día para el otro reposadas en la heladera toman todavía más sabor."
+      ]
+    },
+    {
+      "id": "yogur-casero-yogurtera",
+      "title": "Yogur casero en yogurtera",
+      "category": "desayunos",
+      "tabId": "t.dw5twoirraxo",
+      "photoKey": null,
+      "heroArt": "yogur",
+      "subtitle": "Cremoso, suave y sin exceso de suero. Fermentación controlada a 44 °C.",
+      "sourceName": null,
+      "sourceUrl": null,
+      "prepTime": "10 min",
+      "cookTime": "12 hs",
+      "totalTime": "12 h + frío",
+      "utensil": "Yogurtera",
+      "freezer": false,
+      "freezerNote": "5–7 días heladera",
+      "baseServings": 7,
+      "servingsLabel": "frascos",
+      "ingredientGroups": [
+        {
+          "group": null,
+          "items": [
+            { "id": "yog-leche", "icon": "milk", "name": "de leche entera (a temp. ambiente o entibiada)", "shopName": "Leche entera", "amount": 1000, "unit": "ml", "shopCategory": "Panadería y Lácteos" },
+            { "id": "yog-ferm", "icon": "yogurt", "name": "de yogur natural firme (fermento iniciador)", "shopName": "Yogur natural firme", "amount": 125, "unit": "g", "shopCategory": "Panadería y Lácteos" },
+            { "id": "yog-opc", "icon": "vanilla_sweet", "name": "Esencia de vainilla y endulzante (opcional al final)", "shopName": "Esencia de vainilla", "amount": null, "unit": "", "shopCategory": "Almacén" }
+          ]
+        }
+      ],
+      "steps": [
+        { "text": "Integrá el yogur iniciador con un poco de leche hasta disolver grumos y luego sumá el resto de la leche sin batir de más.", "timers": [] },
+        { "text": "Repartí en los frascos de la yogurtera y fermentá a 44 °C durante 12 horas sin mover los frascos.", "timers": [{ "label": "Fermentación 44 °C", "seconds": 43200 }] },
+        { "text": "Al terminar, sacá los frascos y dejalos reposar 30 a 45 minutos a temperatura ambiente antes de llevarlos a la heladera.", "timers": [{ "label": "Reposo ambiente", "seconds": 2100 }] },
+        { "text": "Refrigerá entre 4 y 6 horas para que tome cuerpo. Agregá la esencia de vainilla o el endulzante recién después de la fermentación.", "timers": [{ "label": "Frío en heladera", "seconds": 14400 }] }
+      ],
+      "notes": [
+        "Meter los frascos calientes directo a la heladera genera más suero; el reposo de 30–45 min a temperatura ambiente mejora bastante la textura."
+      ]
+    }
+  ]
+}
